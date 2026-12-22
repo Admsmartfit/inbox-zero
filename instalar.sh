@@ -151,10 +151,44 @@ ask_questions() {
   esac
   ask_secret AI_KEY "$AI_KEY_NAME"
 
+  AI_MODEL="" AI_LIMITS=""
+  if [[ "$AI_PROVIDER" == google ]]; then
+    echo
+    echo "Modelo do Gemini. No plano gratuito, o 3.5 Flash Lite tem a maior cota (veja em aistudio.google.com > Limite de taxa)."
+    while true; do
+      ask AI_MODEL "Nome do modelo" "gemini-3.5-flash-lite"
+      test_gemini "$AI_KEY" "$AI_MODEL" && break
+      confirm "Usar mesmo assim?" && break
+      ask_secret AI_KEY "$AI_KEY_NAME"
+    done
+    echo
+    echo "Limites de uso deste modelo. Use números um pouco abaixo dos que aparecem no AI Studio,"
+    echo "para o sistema mudar para a reserva antes de o Google recusar as chamadas."
+    ask_limits AI_LIMITS 14 480
+    AI_PROFILE=1
+  else
+    echo
+    choose AI_PROFILE "Como a IA deve equilibrar qualidade e consumo?" \
+      "Econômico: usa o modelo mais barato em tudo (recomendado para planos com limite)" \
+      "Padrão: modelo mais forte para tarefas principais e rascunhos de resposta"
+  fi
+
+  title "IA gratuita de reserva (opcional)"
+  echo "Quando a IA principal atingir o limite, o sistema passa a usar o Groq, que tem plano gratuito."
+  echo "Crie a chave em: https://console.groq.com/keys"
+  GROQ_KEY="" GROQ_MODEL="" GROQ_LIMITS=""
+  if confirm "Adicionar o Groq como reserva?"; then
+    ask_secret GROQ_KEY "GROQ_API_KEY"
+    while true; do
+      ask GROQ_MODEL "Modelo do Groq" "llama-3.3-70b-versatile"
+      test_groq "$GROQ_KEY" "$GROQ_MODEL" && break
+      confirm "Usar mesmo assim?" && break
+      ask_secret GROQ_KEY "GROQ_API_KEY"
+    done
+    ask_limits GROQ_LIMITS 25 900
+  fi
   echo
-  choose AI_PROFILE "Como a IA deve equilibrar qualidade e consumo?" \
-    "Econômico: usa o modelo mais barato em tudo (recomendado para planos gratuitos ou com limite)" \
-    "Padrão: modelo mais forte para tarefas principais e rascunhos de resposta"
+  warn "Nos planos gratuitos, o Google e outros provedores podem usar o conteúdo enviado para melhorar seus produtos."
 
   echo
   echo "Quem pode criar conta? Informe os e-mails separados por vírgula."
@@ -187,12 +221,21 @@ write_env() {
   # Ativa os modelos recomendados pelo projeto para o provedor escolhido.
   sed -i -E "s/^# ([A-Z]+_LLMS=$AI_PROVIDER:)/\1/" "$tmp"
   grep -q "^DEFAULT_LLMS=$AI_PROVIDER:" "$tmp" || fail "O modelo $ENV_TEMPLATE não tem uma configuração para $AI_PROVIDER."
-  if [[ "$AI_PROFILE" == 1 ]]; then
-    local economy
-    economy=$(grep -m1 '^ECONOMY_LLMS=' "$tmp" | cut -d= -f2-)
-    set_env DEFAULT_LLMS "$economy"
-    set_env DRAFT_LLMS "$economy"
-  fi
+  local role models limits=""
+  for role in DEFAULT ECONOMY CHAT NANO DRAFT; do
+    if [[ -n "$AI_MODEL" ]]; then
+      models="google:$AI_MODEL"
+    elif [[ "$AI_PROFILE" == 1 ]]; then
+      models=$(grep -m1 '^ECONOMY_LLMS=' "$tmp" | cut -d= -f2-)
+    else
+      models=$(grep -m1 "^${role}_LLMS=" "$tmp" | cut -d= -f2-)
+    fi
+    [[ -n "$GROQ_KEY" && -n "$models" ]] && models="$models,groq:$GROQ_MODEL"
+    [[ -n "$models" ]] && set_env "${role}_LLMS" "$models"
+  done
+  [[ -n "$AI_LIMITS" ]] && limits="google:$AI_MODEL=$AI_LIMITS"
+  [[ -n "$GROQ_LIMITS" ]] && limits="${limits:+$limits,}groq:$GROQ_MODEL=$GROQ_LIMITS"
+  set_env AI_MODEL_LIMITS "$limits"
 
   secret=$(keep_or_generate NEXTAUTH_SECRET 32 "$previous" AUTH_SECRET)
   set_env NEXTAUTH_SECRET "$secret"
@@ -231,6 +274,7 @@ write_env() {
   set_env MICROSOFT_WEBHOOK_CLIENT_STATE "$(keep_or_generate MICROSOFT_WEBHOOK_CLIENT_STATE 32 "$previous")"
   set_env LLM_API_KEY "$AI_KEY"
   set_env "$AI_KEY_NAME" "$AI_KEY"
+  set_env GROQ_API_KEY "$GROQ_KEY"
   set_env AUTH_ALLOWED_EMAILS "$ALLOWED_EMAILS"
 
   mv "$tmp" "$ENV_FILE"
@@ -383,6 +427,51 @@ choose() {
     fi
     warn "Escolha um número de 1 a $#."
   done
+}
+
+# ask_limits VARIAVEL porMinutoPadrão porDiaPadrão
+ask_limits() {
+  local __minute __day
+  while true; do
+    ask __minute "Máximo de chamadas por minuto (0 = sem limite)" "$2"
+    [[ "$__minute" =~ ^[0-9]+$ ]] && break
+    warn "Use apenas números."
+  done
+  while true; do
+    ask __day "Máximo de chamadas por dia (0 = sem limite)" "$3"
+    [[ "$__day" =~ ^[0-9]+$ ]] && break
+    warn "Use apenas números."
+  done
+  printf -v "$1" '%s/%s' "$__minute" "$__day"
+}
+
+test_gemini() {
+  local code
+  echo "Testando a chave e o modelo no Google..."
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+    -H "x-goog-api-key: $1" -H "Content-Type: application/json" \
+    -d '{"contents":[{"parts":[{"text":"oi"}]}],"generationConfig":{"maxOutputTokens":5}}' \
+    "https://generativelanguage.googleapis.com/v1beta/models/$2:generateContent") || code=000
+  report_ai_test "$code"
+}
+
+test_groq() {
+  local code
+  echo "Testando a chave e o modelo no Groq..."
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+    -H "Authorization: Bearer $1" "https://api.groq.com/openai/v1/models/$2") || code=000
+  report_ai_test "$code"
+}
+
+report_ai_test() {
+  case "$1" in
+    200) ok "Chave e modelo funcionando." ;;
+    429) ok "Chave válida, mas o limite de hoje já foi atingido." ;;
+    404) warn "Modelo não encontrado. Confira o nome exato."; return 1 ;;
+    400 | 401 | 403) warn "A chave foi recusada. Confira se copiou a chave certa."; return 1 ;;
+    000) warn "Sem conexão com o provedor. Confira a internet do servidor."; return 1 ;;
+    *) warn "Resposta inesperada do provedor (código $1)."; return 1 ;;
+  esac
 }
 
 confirm() {

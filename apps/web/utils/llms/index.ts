@@ -64,6 +64,10 @@ import {
 } from "@/utils/llms/model-usage-guard";
 import { Provider } from "@/utils/llms/config";
 import {
+  createModelLimitReachedError,
+  reserveModelCall,
+} from "@/utils/llms/model-rate-limit";
+import {
   createCliLanguageModelWithTools,
   supportsCliToolBridge,
 } from "@/utils/llms/cli-provider";
@@ -414,6 +418,10 @@ export function createGenerateText({
     for (let index = 0; index < modelCandidates.length; index++) {
       const candidate = modelCandidates[index];
       const nextCandidate = modelCandidates[index + 1];
+      if (!(await reserveModelCall(candidate))) {
+        if (nextCandidate) continue;
+        throw createModelLimitReachedError();
+      }
 
       try {
         return await withLLMRetry(
@@ -654,6 +662,10 @@ export function createGenerateObject({
     for (let index = 0; index < modelCandidates.length; index++) {
       const candidate = modelCandidates[index];
       const nextCandidate = modelCandidates[index + 1];
+      if (!(await reserveModelCall(candidate))) {
+        if (nextCandidate) continue;
+        throw createModelLimitReachedError();
+      }
       latestRepairAttempt = undefined;
 
       try {
@@ -773,6 +785,10 @@ export async function chatCompletionStream(
   for (let index = 0; index < modelCandidates.length; index++) {
     const candidate = modelCandidates[index];
     const nextCandidate = modelCandidates[index + 1];
+    if (!(await reserveModelCall(candidate))) {
+      if (nextCandidate) continue;
+      throw createModelLimitReachedError();
+    }
     const providerOptions = buildProviderOptions({
       provider: candidate.provider,
       modelProviderOptions: candidate.providerOptions as
@@ -930,6 +946,10 @@ export async function toolCallAgentStream(options: ToolCallAgentStreamOptions) {
   for (let index = 0; index < modelCandidates.length; index++) {
     const candidate = modelCandidates[index];
     const nextCandidate = modelCandidates[index + 1];
+    if (!(await reserveModelCall(candidate))) {
+      if (nextCandidate) continue;
+      throw createModelLimitReachedError();
+    }
     const providerOptions = buildProviderOptions({
       provider: candidate.provider,
       modelProviderOptions: candidate.providerOptions as

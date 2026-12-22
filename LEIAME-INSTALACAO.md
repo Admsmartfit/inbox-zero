@@ -72,7 +72,10 @@ Para as regras agirem assim que o e-mail chega, configure o Pub/Sub:
 ## Controlar o consumo de IA
 
 - **Quem pode usar:** só os e-mails informados no instalador conseguem criar conta.
-- **Modo econômico:** escolha "Econômico" no instalador para usar o modelo mais barato em todas as tarefas.
+- **Modo econômico:** escolha "Econômico" no instalador para usar o modelo mais barato em todas as tarefas. Com o Gemini, ele já é usado automaticamente.
+- **Limites por minuto e por dia:** o instalador pergunta quantas chamadas cada modelo pode fazer. Use números um pouco abaixo dos que aparecem em [aistudio.google.com](https://aistudio.google.com) > Limite de taxa. Quando um limite é atingido, o sistema passa para o próximo modelo da lista. Se todos atingirem o limite, a IA para até o limite ser liberado (o limite diário do Google reinicia à meia-noite do horário do Pacífico, por volta das 4h ou 5h em Brasília). Para mudar depois, edite `AI_MODEL_LIMITS` em `apps/web/.env` (formato `provedor:modelo=porMinuto/porDia`) e rode `docker compose up -d`.
+- **IA gratuita de reserva:** o instalador oferece o Groq, que tem plano gratuito, como reserva automática.
+- **Privacidade:** nos planos gratuitos, os provedores podem usar o conteúdo enviado para melhorar seus produtos. Para e-mail de empresa, prefira uma chave paga com limite.
 - **Limite rígido (Gemini):** a chave criada em um projeto do Google Cloud sem faturamento fica no plano gratuito, com limites que o Google aplica sozinho. Com faturamento ativo, defina um teto em [Cotas](https://console.cloud.google.com/iam-admin/quotas) filtrando por "Generative Language API" (solicitações por dia) e crie um [alerta de orçamento](https://console.cloud.google.com/billing/budgets).
 - **Menos processamento:** sem o Pub/Sub configurado, os e-mails não são processados em tempo real, o que reduz o consumo.
 

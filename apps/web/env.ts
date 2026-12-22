@@ -147,6 +147,7 @@ const parsedEnv = createEnv({
     DRAFT_LLM_PROVIDER: llmProviderEnum.optional(),
     // Deprecated: use DRAFT_LLMS instead. Kept so older deployments are converted at startup.
     DRAFT_LLM_MODEL: z.string().optional(),
+    AI_MODEL_LIMITS: z.string().optional(), // provider:model=perMinute/perDay, comma-separated; skips to the next fallback model once reached
     AI_NANO_WEEKLY_SPEND_LIMIT_USD: z.coerce.number().positive().optional(),
     AI_TRIAL_WEEKLY_SPEND_LIMIT_USD: z.coerce.number().positive().optional(),
     // Unset defaults to ALLOW. Used when an account has not chosen a policy.

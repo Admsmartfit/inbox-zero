@@ -17,6 +17,12 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.prod
+  worker:
+    image: inbox-zero-ptbr:local
+    pull_policy: never
+    environment:
+      # Os limites de uso de IA são contados no Redis e valem para web e worker juntos.
+      REDIS_HTTP_URL: ${REDIS_HTTP_URL:-http://serverless-redis-http:80}
 
 volumes:
   redis-data:

@@ -69,6 +69,13 @@ Para as regras agirem assim que o e-mail chega, configure o Pub/Sub:
 3. Crie uma assinatura do tipo **Push** com o endereço que o instalador mostrou no resumo.
 4. Execute `bash instalar.sh` de novo e informe o nome do tópico.
 
+## Controlar o consumo de IA
+
+- **Quem pode usar:** só os e-mails informados no instalador conseguem criar conta.
+- **Modo econômico:** escolha "Econômico" no instalador para usar o modelo mais barato em todas as tarefas.
+- **Limite rígido (Gemini):** a chave criada em um projeto do Google Cloud sem faturamento fica no plano gratuito, com limites que o Google aplica sozinho. Com faturamento ativo, defina um teto em [Cotas](https://console.cloud.google.com/iam-admin/quotas) filtrando por "Generative Language API" (solicitações por dia) e crie um [alerta de orçamento](https://console.cloud.google.com/billing/budgets).
+- **Menos processamento:** sem o Pub/Sub configurado, os e-mails não são processados em tempo real, o que reduz o consumo.
+
 ## Problemas comuns
 
 | Problema | O que fazer |

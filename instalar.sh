@@ -116,8 +116,8 @@ ask_questions() {
     echo "Crie as chaves em: https://console.cloud.google.com/apis/credentials"
     while true; do
       ask GOOGLE_ID "GOOGLE_CLIENT_ID"
-      [[ "$GOOGLE_ID" == *.apps.googleusercontent.com ]] && break
-      warn "O Client ID do Google termina com .apps.googleusercontent.com"
+      [[ "$GOOGLE_ID" =~ ^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$ ]] && break
+      warn "Client ID inválido. Ele tem o formato 123456-abc123.apps.googleusercontent.com (cole apenas uma vez)."
     done
     ask_secret GOOGLE_SECRET "GOOGLE_CLIENT_SECRET"
     echo "Tópico do Pub/Sub: permite processar os e-mails assim que chegam. Você pode configurar depois."
@@ -152,6 +152,11 @@ ask_questions() {
   ask_secret AI_KEY "$AI_KEY_NAME"
 
   echo
+  choose AI_PROFILE "Como a IA deve equilibrar qualidade e consumo?" \
+    "Econômico: usa o modelo mais barato em tudo (recomendado para planos gratuitos ou com limite)" \
+    "Padrão: modelo mais forte para tarefas principais e rascunhos de resposta"
+
+  echo
   echo "Quem pode criar conta? Informe os e-mails separados por vírgula."
   echo "Se deixar em branco, qualquer pessoa com o endereço poderá entrar e usar sua chave de IA."
   while true; do
@@ -182,6 +187,12 @@ write_env() {
   # Ativa os modelos recomendados pelo projeto para o provedor escolhido.
   sed -i -E "s/^# ([A-Z]+_LLMS=$AI_PROVIDER:)/\1/" "$tmp"
   grep -q "^DEFAULT_LLMS=$AI_PROVIDER:" "$tmp" || fail "O modelo $ENV_TEMPLATE não tem uma configuração para $AI_PROVIDER."
+  if [[ "$AI_PROFILE" == 1 ]]; then
+    local economy
+    economy=$(grep -m1 '^ECONOMY_LLMS=' "$tmp" | cut -d= -f2-)
+    set_env DEFAULT_LLMS "$economy"
+    set_env DRAFT_LLMS "$economy"
+  fi
 
   secret=$(keep_or_generate NEXTAUTH_SECRET 32 "$previous" AUTH_SECRET)
   set_env NEXTAUTH_SECRET "$secret"

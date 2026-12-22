@@ -39,7 +39,7 @@ export function SearchForm({
       <Input
         type="text"
         name="search"
-        placeholder="Search emails..."
+        placeholder="Buscar e-mails..."
         registerProps={register("q")}
         error={errors.q}
         className="flex-1"

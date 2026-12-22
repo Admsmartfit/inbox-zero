@@ -9,7 +9,7 @@ import prisma from "@/utils/prisma";
 
 export const metadata: Metadata = {
   title: getBrandTitle("Connect Mailbox"),
-  description: `Connect a Google or Microsoft mailbox to continue to ${BRAND_NAME}.`,
+  description: `Conecte uma caixa de e-mail do Google ou da Microsoft para continuar no ${BRAND_NAME}.`,
   alternates: { canonical: "/connect-mailbox" },
 };
 
@@ -34,17 +34,17 @@ export default async function ConnectMailboxPage(props: {
       <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-4">
         <div className="text-center">
           <h1 className="font-title text-2xl text-foreground">
-            Connect your mailbox
+            Conecte sua caixa de e-mail
           </h1>
           <p className="mt-4 text-muted-foreground">
-            Connect Gmail or Outlook to start using {BRAND_NAME}.
+            Conecte o Gmail ou o Outlook para começar a usar o {BRAND_NAME}.
           </p>
         </div>
 
         <AddAccount helperText="You can add more mailboxes later from Accounts." />
 
         <MutedText className="text-center">
-          Google and Microsoft are used here only to connect your inbox data.
+          Aqui, Google e Microsoft são usados apenas para conectar os dados da sua caixa de entrada.
         </MutedText>
       </div>
     </div>

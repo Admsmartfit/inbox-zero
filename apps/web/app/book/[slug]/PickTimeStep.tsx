@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ptBR } from "date-fns/locale/pt-BR";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/utils";
 import {
@@ -64,7 +65,7 @@ export function PickTimeStep({
             <div className="min-w-0 text-sm font-semibold text-foreground">
               {selectedDateKey
                 ? formatSelectedDateHeading(selectedDateKey)
-                : "Pick a date"}
+                : "Escolha uma data"}
             </div>
             <HourFormatToggle value={hourFormat} onChange={setHourFormat} />
           </div>
@@ -74,7 +75,7 @@ export function PickTimeStep({
             <p className="text-sm text-red-500">{error}</p>
           ) : slotsForDay.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              No slots available on this day.
+              Nenhum horário disponível neste dia.
             </p>
           ) : (
             <div className="flex max-h-[min(50vh,22rem)] flex-col gap-1.5 overflow-y-auto pr-1 md:max-h-none md:min-h-0 md:flex-1">
@@ -124,6 +125,7 @@ function BookingCalendar({
   return (
     <Calendar
       mode="single"
+      locale={ptBR}
       weekStartsOn={1}
       month={visibleMonth}
       onMonthChange={onMonthChange}

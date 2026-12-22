@@ -44,7 +44,7 @@ export function TimezoneDetector() {
     updateEmailAccountTimezoneAction.bind(null, emailAccountId),
     {
       onSuccess: () => {
-        toastSuccess({ description: "Timezone updated!" });
+        toastSuccess({ description: "Fuso horário atualizado!" });
         closeDialog();
       },
       onSettled: () => {
@@ -152,12 +152,10 @@ export function TimezoneDetector() {
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Timezone Change Detected</DialogTitle>
+          <DialogTitle>Mudança de fuso horário detectada</DialogTitle>
           <DialogDescription>
-            Your saved timezone is <strong>{data.timezone}</strong>, but we
-            detected that your current timezone is{" "}
-            <strong>{detectedTimezone}</strong>. Updating also moves your
-            availability hours and booking link to this timezone.
+            Seu fuso horário salvo é <strong>{data.timezone}</strong>, mas detectamos que seu fuso horário atual é{" "}
+            <strong>{detectedTimezone}</strong>. A atualização também muda seus horários de disponibilidade e seu link de agendamento para esse fuso.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -166,10 +164,10 @@ export function TimezoneDetector() {
             onClick={handleKeepCurrent}
             disabled={isExecuting}
           >
-            Keep Current Setting
+            Manter configuração atual
           </Button>
           <Button onClick={handleUpdateTimezone} loading={isExecuting}>
-            Update to {detectedTimezone}
+            Atualizar para {detectedTimezone}
           </Button>
         </DialogFooter>
       </DialogContent>

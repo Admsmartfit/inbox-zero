@@ -1,7 +1,7 @@
 import type { Messages } from "@lingui/core";
 import { BasicLayoutShell } from "@/components/layouts/BasicLayoutShell";
 import { LandingLinguiProvider } from "@/providers/LandingLinguiProvider";
-import { DEFAULT_LOCALE, type Locale } from "@/utils/i18n/locales";
+import { APP_DEFAULT_LOCALE, type Locale } from "@/utils/i18n/locales";
 import { initLandingLingui } from "@/utils/i18n/server";
 
 // Every server-rendered landing page renders through this layout, so it sets
@@ -9,7 +9,7 @@ import { initLandingLingui } from "@/utils/i18n/server";
 // own catalog in `messages` when they have one (e.g. the marketing pages).
 export function BasicLayout({
   children,
-  locale = DEFAULT_LOCALE,
+  locale = APP_DEFAULT_LOCALE,
   messages,
 }: {
   children: React.ReactNode;

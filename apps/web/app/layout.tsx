@@ -24,7 +24,7 @@ import { BRAND_NAME } from "@/utils/branding";
 import { isIndexingAllowed } from "@/utils/indexing";
 import { isMcpServerAvailable } from "@/utils/mcp/config";
 import { LANDING_LOCALE_HEADER } from "@/utils/i18n/landing";
-import { toLocale } from "@/utils/i18n/locales";
+import { toAppLocale, toLocale } from "@/utils/i18n/locales";
 import { SiteJsonLdLocale } from "@/components/SiteJsonLdLocale";
 import { buildSiteJsonLd, SITE_DESCRIPTION } from "@/utils/json-ld";
 
@@ -40,7 +40,7 @@ const geist = Geist({
   display: "swap",
 });
 
-const title = `${BRAND_NAME} | Automate and clean your inbox`;
+const title = `${BRAND_NAME} | Automatize e limpe sua caixa de entrada`;
 const description = SITE_DESCRIPTION;
 
 const indexingAllowed = isIndexingAllowed(env.NEXT_PUBLIC_BASE_URL);
@@ -99,9 +99,10 @@ export default async function RootLayout({
   // elsewhere they 404 and are blocked by strict MIME checking.
   const isVercel = process.env.VERCEL === "1";
   // /de is rewritten to /l/de below this layout, so the locale arrives as a
-  // request header instead of a root param. English pages omit the header.
-  const locale = toLocale((await headers()).get(LANDING_LOCALE_HEADER));
-  const jsonLd = buildSiteJsonLd(locale);
+  // request header instead of a root param. Other pages omit the header.
+  const landingLocale = (await headers()).get(LANDING_LOCALE_HEADER);
+  const locale = toAppLocale(landingLocale);
+  const jsonLd = buildSiteJsonLd(toLocale(landingLocale));
 
   return (
     <html lang={locale} className="h-full" suppressHydrationWarning>
@@ -115,7 +116,7 @@ export default async function RootLayout({
         <link
           rel="help"
           href="https://docs.getinboxzero.com/essentials/getting-started"
-          title="Getting started"
+          title="Primeiros passos"
         />
         {env.NEXT_PUBLIC_EXTERNAL_API_ENABLED && (
           <link

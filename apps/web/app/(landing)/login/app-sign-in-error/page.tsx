@@ -9,18 +9,18 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "App sign-in didn't finish",
+  title: "O login no app não foi concluído",
 };
 
 export default function AppSignInErrorPage() {
   return (
     <BasicLayout>
       <ErrorPage
-        title="App sign-in didn't finish"
-        description="Return to the app and start sign-in again. If you're using Inbox Zero Desktop and this keeps happening, install the latest version."
+        title="O login no app não foi concluído"
+        description="Volte ao app e inicie o login novamente. Se você usa o Inbox Zero Desktop e o problema continuar, instale a versão mais recente."
         button={
           <Button asChild>
-            <Link href="/download">Get the latest desktop app</Link>
+            <Link href="/download">Baixar o app mais recente para computador</Link>
           </Button>
         }
       />

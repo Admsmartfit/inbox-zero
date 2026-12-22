@@ -25,36 +25,36 @@ import {
 
 const errorMessages: Record<string, { title: string; description: string }> = {
   email_not_found: {
-    title: "Account Not Authorized",
+    title: "Conta não autorizada",
     description:
-      "Your account is not authorized to access this application. This may be because your email is not part of the allowed organization. Please contact your administrator or try signing in with a different account.",
+      "Sua conta não está autorizada a acessar este aplicativo. Talvez seu e-mail não faça parte da organização permitida. Fale com o administrador ou tente entrar com outra conta.",
   },
   signup_not_allowed: {
-    title: "Sign-up Restricted",
+    title: "Cadastro restrito",
     description:
-      "This deployment only allows sign-up from specific email addresses or domains. Please contact your administrator or try signing in with a different account.",
+      "Esta instalação só permite cadastro de endereços de e-mail ou domínios específicos. Fale com o administrador ou tente entrar com outra conta.",
   },
   email_already_linked: {
-    title: "Email Already Linked",
+    title: "E-mail já vinculado",
     description: getEmailAlreadyLinkedDescription(),
   },
   account_not_linked: {
-    title: "Sign-in Method Doesn't Match",
+    title: "O método de login não corresponde",
     description:
-      "An account already exists for this email, but it was created with a different sign-in method or a different provider account. Sign in the way you originally signed up, or contact support so we can reconnect the two.",
+      "Já existe uma conta com este e-mail, mas ela foi criada com outro método de login ou outra conta do provedor. Entre da mesma forma que se cadastrou ou fale com o suporte para reconectarmos as duas.",
   },
   org_invite_invalid_code: {
-    title: "Organization Invite Sign-in Failed",
+    title: "Falha no login pelo convite da organização",
     description:
-      "We couldn't complete sign-in while joining this organization. Please start from the invitation link again. If it still fails, sign in with the original account for this mailbox, then accept the invite again.",
+      "Não foi possível concluir o login ao entrar nesta organização. Comece novamente pelo link do convite. Se ainda falhar, entre com a conta original desta caixa de e-mail e aceite o convite de novo.",
   },
   invalid_code: {
-    title: "Sign-in Session Expired",
+    title: "Sessão de login expirada",
     description:
-      "Your sign-in link is no longer valid. This can happen if the login flow was opened twice, timed out, or already used. Please start sign-in again from the login page.",
+      "Seu link de acesso não é mais válido. Isso pode acontecer se o login foi aberto duas vezes, expirou ou já foi usado. Inicie o login novamente pela página de entrada.",
   },
   requiresreconsent: {
-    title: "Permissions need to be refreshed",
+    title: "É preciso renovar as permissões",
     description: getRequiresReconsentDescription(),
   },
 };
@@ -99,11 +99,11 @@ function LoginErrorContent() {
   if (data?.id) return <Loading />;
 
   const errorInfo = resolvedErrorCode ? errorMessages[resolvedErrorCode] : null;
-  const title = errorInfo?.title || "Error Logging In";
-  const supportText = `If this error persists, please use the support chat or email us at ${SUPPORT_EMAIL}.`;
+  const title = errorInfo?.title || "Erro ao entrar";
+  const supportText = `Se o erro persistir, use o chat de suporte ou escreva para ${SUPPORT_EMAIL}.`;
   const fallbackDescription = resolvedErrorCode
-    ? `Please try signing in again. (Error code: ${resolvedErrorCode}) ${supportText}`
-    : `Please try signing in again. ${supportText}`;
+    ? `Tente entrar novamente. (Código do erro: ${resolvedErrorCode}) ${supportText}`
+    : `Tente entrar novamente. ${supportText}`;
   const description = errorInfo?.description
     ? `${errorInfo.description} ${supportText}`
     : fallbackDescription;
@@ -115,7 +115,7 @@ function LoginErrorContent() {
         description={description}
         button={
           <Button asChild>
-            <Link href="/login">Log In</Link>
+            <Link href="/login">Entrar</Link>
           </Button>
         }
       />

@@ -115,7 +115,7 @@ export function useProviderDraftAutosave<T>({
           setError(
             error instanceof Error
               ? error.message
-              : "Could not sync draft to your mailbox. Retrying…",
+              : "Não foi possível sincronizar o rascunho com sua caixa de e-mail. Tentando novamente…",
           );
       })
       .finally(() => {

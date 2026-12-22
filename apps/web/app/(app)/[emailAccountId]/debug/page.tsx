@@ -11,33 +11,33 @@ export default async function DebugPage(props: {
 
   return (
     <PageWrapper>
-      <PageHeading>Debug</PageHeading>
+      <PageHeading>Depuração</PageHeading>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="outline" asChild>
           <Link href={prefixPath(emailAccountId, "/debug/mail-queue")}>
-            Mail queue
+            Fila de e-mails
           </Link>
         </Button>
         <Button variant="outline" asChild>
-          <Link href={prefixPath(emailAccountId, "/debug/rules")}>Rules</Link>
+          <Link href={prefixPath(emailAccountId, "/debug/rules")}>Regras</Link>
         </Button>
         {/* <Button variant="outline" asChild>
           <Link href={prefixPath(emailAccountId, "/debug/drafts")}>Drafts</Link>
         </Button> */}
         <Button variant="outline" asChild>
           <Link href={prefixPath(emailAccountId, "/debug/rule-history")}>
-            Rule History
+            Histórico de regras
           </Link>
         </Button>
         <Button variant="outline" asChild>
           <Link href={prefixPath(emailAccountId, "/debug/follow-up")}>
-            Follow-up
+            Acompanhamento
           </Link>
         </Button>
         <Button variant="outline" asChild>
           <Link href={prefixPath(emailAccountId, "/debug/memories")}>
-            Memories
+            Memórias
           </Link>
         </Button>
         {/* <Button variant="outline" asChild>

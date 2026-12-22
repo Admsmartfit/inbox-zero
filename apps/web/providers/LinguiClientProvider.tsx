@@ -7,7 +7,7 @@ import {
   type CatalogKind,
   getRegisteredCatalog,
 } from "@/providers/lingui/catalog-store";
-import { DEFAULT_LOCALE, type Locale } from "@/utils/i18n/locales";
+import { APP_DEFAULT_LOCALE, type Locale } from "@/utils/i18n/locales";
 
 export function LinguiClientProvider({
   locale,
@@ -37,12 +37,12 @@ export function LinguiClientProvider({
   }, [locale, catalogKind, extraMessages]);
 
   // Localized landing URLs set lang in the root layout. This still updates it
-  // on client navigations and for the app locale cookie, and restores English
-  // when the provider unmounts.
+  // on client navigations and for the app locale cookie, and restores the
+  // app default when the provider unmounts.
   useEffect(() => {
     document.documentElement.lang = locale;
     return () => {
-      document.documentElement.lang = DEFAULT_LOCALE;
+      document.documentElement.lang = APP_DEFAULT_LOCALE;
     };
   }, [locale]);
 

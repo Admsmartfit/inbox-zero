@@ -29,19 +29,19 @@ describe("initLingui", () => {
     expect(i18n._(msg`Settings`)).toBe("Configuración");
   });
 
-  it("falls back to English without a saved language", async () => {
+  it("falls back to Brazilian Portuguese without a saved language", async () => {
     const i18n = await initLingui();
 
-    expect(i18n.locale).toBe("en");
-    expect(i18n._(msg`Settings`)).toBe("Settings");
+    expect(i18n.locale).toBe("pt-BR");
+    expect(i18n._(msg`Settings`)).toBe("Configurações");
   });
 
-  it("falls back to English for a language the app does not offer", async () => {
+  it("falls back to Brazilian Portuguese for a language the app does not offer", async () => {
     cookieValue.current = "xx";
 
     const i18n = await initLingui();
 
-    expect(i18n.locale).toBe("en");
-    expect(i18n._(msg`Settings`)).toBe("Settings");
+    expect(i18n.locale).toBe("pt-BR");
+    expect(i18n._(msg`Settings`)).toBe("Configurações");
   });
 });

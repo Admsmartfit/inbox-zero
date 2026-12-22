@@ -33,7 +33,7 @@ export default function DebugRulesPage() {
       onError: (result) => {
         toastError({
           title: "Failed to update rules",
-          description: result.error.serverError || "Unknown error",
+          description: result.error.serverError || "Erro desconhecido",
         });
       },
     },
@@ -43,13 +43,13 @@ export default function DebugRulesPage() {
     if (!data) return;
     navigator.clipboard.writeText(JSON.stringify(data, null, 2));
     setCopied(true);
-    toastSuccess({ description: "Copied to clipboard" });
+    toastSuccess({ description: "Copiado para a área de transferência" });
     setTimeout(() => setCopied(false), 2000);
   }, [data]);
 
   return (
     <PageWrapper>
-      <PageHeading>Rules</PageHeading>
+      <PageHeading>Regras</PageHeading>
 
       <LoadingContent loading={isLoading} error={error}>
         <div className="mt-6 space-y-6">
@@ -80,13 +80,13 @@ export default function DebugRulesPage() {
               ) : (
                 <CopyIcon className="mr-2 h-4 w-4" />
               )}
-              {copied ? "Copied" : "Copy JSON"}
+              {copied ? "Copiado" : "Copiar JSON"}
             </Button>
           </div>
 
           <div className="rounded-lg border bg-muted/50 p-4">
             <pre className="overflow-auto text-sm">
-              {data ? JSON.stringify(data, null, 2) : "Loading..."}
+              {data ? JSON.stringify(data, null, 2) : "Carregando..."}
             </pre>
           </div>
         </div>

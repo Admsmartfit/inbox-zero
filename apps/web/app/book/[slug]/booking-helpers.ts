@@ -1,10 +1,11 @@
 import { addMinutes } from "date-fns";
+import { localizeServerMessage } from "@/utils/i18n/server-messages";
 
 export type HourFormat = "12h" | "24h";
 export type Slot = { endTime: string; startTime: string };
 
 export function formatShortWeekdayName(date: Date) {
-  return new Intl.DateTimeFormat("en-US", { weekday: "short" }).format(date);
+  return new Intl.DateTimeFormat("pt-BR", { weekday: "short" }).format(date);
 }
 
 export function startOfMonth(date: Date) {
@@ -88,7 +89,7 @@ export function formatSelectedDateHeading(key: string) {
   // local day).
   const [year, month, day] = key.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day, 12));
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("pt-BR", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -101,7 +102,7 @@ export function formatSlotTime(
   timezone: string,
   hourFormat: HourFormat,
 ) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("pt-BR", {
     hour: "numeric",
     minute: "2-digit",
     timeZone: timezone,
@@ -116,7 +117,7 @@ export function detectDefaultHourFormat(): HourFormat {
 }
 
 export function formatLongDateTime(value: string, timezone: string) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("pt-BR", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -133,9 +134,9 @@ export function getApiError(body: unknown) {
     "error" in body &&
     typeof (body as { error?: unknown }).error === "string"
   ) {
-    return (body as { error: string }).error;
+    return localizeServerMessage((body as { error: string }).error);
   }
-  return "Something went wrong";
+  return "Algo deu errado";
 }
 
 function isValidDate(date: Date | null): date is Date {

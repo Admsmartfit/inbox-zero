@@ -37,14 +37,14 @@ const ACTION_COPY: Record<
   BulkInboxActionType,
   { verb: string; running: string; done: string }
 > = {
-  archive_threads: { verb: "Archive", running: "Archiving", done: "Archived" },
-  trash_threads: { verb: "Trash", running: "Trashing", done: "Trashed" },
+  archive_threads: { verb: "Arquivar", running: "Arquivando", done: "Arquivados:" },
+  trash_threads: { verb: "Excluir", running: "Excluindo", done: "Excluídos:" },
   mark_read_threads: {
-    verb: "Mark read",
-    running: "Marking read",
-    done: "Marked read",
+    verb: "Marcar como lidos",
+    running: "Marcando como lidos",
+    done: "Marcados como lidos:",
   },
-  label_threads: { verb: "Label", running: "Labeling", done: "Labeled" },
+  label_threads: { verb: "Marcar", running: "Marcando", done: "Marcados:" },
 };
 
 const MAX_SENDER_NAMES = 3;
@@ -54,8 +54,8 @@ const MAX_SENDER_NAMES = 3;
 const CARD_WIDTH = "w-[50rem] max-w-full";
 
 const RESULT_PREFIXES: Record<string, string> = {
-  CANCELLED: "Stopped · ",
-  FAILED: "Couldn't finish · ",
+  CANCELLED: "Interrompido · ",
+  FAILED: "Não foi possível concluir · ",
 };
 
 export function BulkInboxActionCard({
@@ -94,12 +94,12 @@ export function BulkInboxActionCard({
   const notice =
     errorMessage ??
     (isAbandonedStart
-      ? "This cleanup didn't finish starting. Try again, or cancel it."
+      ? "Esta limpeza não terminou de iniciar. Tente novamente ou cancele."
       : null);
 
   const handleConfirm = async () => {
     if (!chatId) {
-      setErrorMessage("Couldn't start the cleanup. Try again.");
+      setErrorMessage("Não foi possível iniciar a limpeza. Tente novamente.");
       return;
     }
 
@@ -114,13 +114,13 @@ export function BulkInboxActionCard({
       const confirmedId = result?.data?.confirmationResult?.jobId;
       if (result?.serverError || !confirmedId) {
         setErrorMessage(
-          result?.serverError || "Couldn't start the cleanup. Try again.",
+          result?.serverError || "Não foi possível iniciar a limpeza. Tente novamente.",
         );
         return;
       }
       setConfirmedJobId(confirmedId);
     } catch {
-      setErrorMessage("Couldn't start the cleanup. Try again.");
+      setErrorMessage("Não foi possível iniciar a limpeza. Tente novamente.");
     } finally {
       setIsConfirming(false);
     }
@@ -142,7 +142,7 @@ export function BulkInboxActionCard({
       }
       setDismissed(true);
     } catch {
-      setErrorMessage("Couldn't cancel the cleanup. Try again.");
+      setErrorMessage("Não foi possível cancelar a limpeza. Tente novamente.");
     } finally {
       setIsDismissing(false);
     }
@@ -159,7 +159,7 @@ export function BulkInboxActionCard({
       }
       await mutate();
     } catch {
-      toastError({ description: "Could not stop this action. Try again." });
+      toastError({ description: "Não foi possível interromper esta ação. Tente novamente." });
     } finally {
       setIsStopping(false);
     }
@@ -169,7 +169,7 @@ export function BulkInboxActionCard({
     return (
       <StatusCard>
         <span className="text-muted-foreground">
-          Cancelled. Nothing changed.
+          Cancelado. Nada foi alterado.
         </span>
       </StatusCard>
     );
@@ -191,7 +191,7 @@ export function BulkInboxActionCard({
               onClick={handleStop}
               disabled={isStopping}
             >
-              Stop
+              Parar
             </Button>
           }
         >
@@ -200,14 +200,14 @@ export function BulkInboxActionCard({
             <span className="font-medium">{copy.running}…</span>
             {processed > 0 && (
               <span className="tabular-nums text-muted-foreground">
-                {acted.toLocaleString()} so far
+                {acted.toLocaleString()} até agora
               </span>
             )}
           </div>
           <Progress
             value={progress}
             className="mt-2 h-1.5"
-            aria-label={`${copy.running} progress`}
+            aria-label={`Progresso: ${copy.running}`}
           />
         </StatusCard>
       );
@@ -231,9 +231,8 @@ export function BulkInboxActionCard({
         </div>
         {job.limitReached && (
           <p className="mt-1 text-xs text-muted-foreground">
-            Stopped at the limit of{" "}
-            {BULK_INBOX_ACTION_MAX_THREADS.toLocaleString()} emails per cleanup.
-            Ask again to continue with the rest.
+            Interrompido no limite de{" "}
+            {BULK_INBOX_ACTION_MAX_THREADS.toLocaleString()} e-mails por limpeza. Peça novamente para continuar com o restante.
           </p>
         )}
         {job.error && (
@@ -255,7 +254,7 @@ export function BulkInboxActionCard({
         {senders.length > 0 && (
           <p className="truncate text-xs text-muted-foreground">
             {senders.join(", ")}
-            {hasMore ? " + more" : ""}
+            {hasMore ? " + outros" : ""}
           </p>
         )}
         {notice && (
@@ -273,7 +272,7 @@ export function BulkInboxActionCard({
               size="sm"
               className="group h-8 gap-1 text-xs"
             >
-              Details
+              Detalhes
               <ChevronDownIcon className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
             </Button>
           </CollapsibleTrigger>
@@ -284,7 +283,7 @@ export function BulkInboxActionCard({
               onClick={handleDismiss}
               disabled={isDismissing || isConfirming || isProcessing}
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               size="sm"
@@ -309,11 +308,11 @@ export function BulkInboxActionCard({
         <CollapsibleContent>
           <CardContent className="space-y-1 border-t px-4 py-3 text-xs text-muted-foreground">
             <p className="break-words">
-              Search: {formatSearch(pendingAction.search)}
+              Busca: {formatSearch(pendingAction.search)}
             </p>
             {pendingAction.instruction && (
               <p className="break-words">
-                Only if: {pendingAction.instruction}
+                Somente se: {pendingAction.instruction}
               </p>
             )}
           </CardContent>
@@ -358,10 +357,10 @@ function getTitle({
 }) {
   const { estimate, matchSummary, pendingAction } = output;
   const count = estimate ? formatCount(estimate) : "";
-  const what = matchSummary || "emails";
+  const what = matchSummary || "e-mails";
   const label =
     pendingAction.action === "label_threads" && pendingAction.labelName
-      ? ` as "${pendingAction.labelName}"`
+      ? ` com "${pendingAction.labelName}"`
       : "";
   return [verb, count, what].filter(Boolean).join(" ") + label;
 }
@@ -390,8 +389,8 @@ function getResultSentence({
   failed: number;
 }) {
   const parts = [`${doneLabel} ${acted.toLocaleString()}`];
-  if (kept) parts.push(`kept ${kept.toLocaleString()}`);
-  if (failed) parts.push(`${failed.toLocaleString()} failed`);
+  if (kept) parts.push(`mantidos: ${kept.toLocaleString()}`);
+  if (failed) parts.push(`falhas: ${failed.toLocaleString()}`);
   return (RESULT_PREFIXES[status] ?? "") + parts.join(" · ");
 }
 
@@ -408,10 +407,10 @@ function formatSearch(
 ) {
   return [
     search.query,
-    search.fromEmail && `from ${search.fromEmail}`,
+    search.fromEmail && `de ${search.fromEmail}`,
     search.readState,
-    search.folderName && `in ${search.folderName}`,
-    search.categoryName && `category ${search.categoryName}`,
+    search.folderName && `em ${search.folderName}`,
+    search.categoryName && `categoria ${search.categoryName}`,
   ]
     .filter(Boolean)
     .join(", ");

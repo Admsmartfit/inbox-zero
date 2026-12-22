@@ -1,0 +1,22 @@
+# Usado pelo instalar.sh junto com o docker-compose.yml.
+# Compila a imagem traduzida em vez de baixar a oficial (em inglês),
+# protege o Redis com senha e guarda os dados dele em um volume próprio.
+services:
+  redis:
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?defina REDIS_PASSWORD}"]
+    volumes:
+      - redis-data:/data
+
+  serverless-redis-http:
+    environment:
+      SRH_CONNECTION_STRING: "redis://:${REDIS_PASSWORD}@redis:6379"
+
+  web:
+    image: inbox-zero-ptbr:local
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.prod
+
+volumes:
+  redis-data:

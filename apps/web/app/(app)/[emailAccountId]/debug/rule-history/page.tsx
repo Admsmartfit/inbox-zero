@@ -24,18 +24,18 @@ export default function RuleHistorySelectPage() {
 
   if (isLoading) {
     return (
-      <LoadingContent loading={isLoading}>Loading rules...</LoadingContent>
+      <LoadingContent loading={isLoading}>Carregando regras...</LoadingContent>
     );
   }
 
   if (error) {
     return (
       <div className="container mx-auto p-4">
-        <PageHeading>Rule History</PageHeading>
+        <PageHeading>Histórico de regras</PageHeading>
         <Alert variant="destructive" className="mt-4">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Error loading rules: {error.error || "Unknown error"}
+            Error loading rules: {error.error || "Erro desconhecido"}
           </AlertDescription>
         </Alert>
       </div>
@@ -49,7 +49,7 @@ export default function RuleHistorySelectPage() {
       <PageHeading>Select Rule to View History</PageHeading>
 
       {rules.length === 0 ? (
-        <p className="mt-4 text-muted-foreground">No rules found.</p>
+        <p className="mt-4 text-muted-foreground">Nenhuma regra encontrada.</p>
       ) : (
         <div className="mt-4 space-y-4">
           {rules.map((rule) => (
@@ -61,7 +61,7 @@ export default function RuleHistorySelectPage() {
                     {rule.systemType && (
                       <Badge variant="secondary">{rule.systemType}</Badge>
                     )}
-                    {!rule.enabled && <Badge variant="outline">Disabled</Badge>}
+                    {!rule.enabled && <Badge variant="outline">Desativada</Badge>}
                   </div>
                 </div>
                 {rule.instructions && (
@@ -78,7 +78,7 @@ export default function RuleHistorySelectPage() {
                       `/debug/rule-history/${rule.id}`,
                     )}
                   >
-                    View History
+                    Ver histórico
                   </Link>
                 </Button>
               </CardContent>

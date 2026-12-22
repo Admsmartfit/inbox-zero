@@ -27,7 +27,7 @@ import { messages as trLanding } from "@/locales/tr/landing.po";
 import { messages as jaLanding } from "@/locales/ja/landing.po";
 import { messages as koLanding } from "@/locales/ko/landing.po";
 import { messages as zhCNLanding } from "@/locales/zh-CN/landing.po";
-import { LOCALE_COOKIE, type Locale, toLocale } from "@/utils/i18n/locales";
+import { LOCALE_COOKIE, type Locale, toAppLocale } from "@/utils/i18n/locales";
 
 const landingCatalogs: Record<Locale, Messages> = {
   en: enLanding,
@@ -72,7 +72,7 @@ const i18nInstances = Object.fromEntries(
 
 export async function getLocale(): Promise<Locale> {
   const cookieStore = await cookies();
-  return toLocale(cookieStore.get(LOCALE_COOKIE)?.value);
+  return toAppLocale(cookieStore.get(LOCALE_COOKIE)?.value);
 }
 
 export function getMessages(locale: Locale): Messages {

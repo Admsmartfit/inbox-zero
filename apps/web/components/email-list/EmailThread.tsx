@@ -412,12 +412,12 @@ export function EmailThread({
           <div className="flex justify-end pt-2">
             <Tooltip
               content={
-                allExpanded ? "Collapse all messages" : "Expand all messages"
+                allExpanded ? "Recolher todas as mensagens" : "Expandir todas as mensagens"
               }
             >
               <Button
                 aria-label={
-                  allExpanded ? "Collapse all messages" : "Expand all messages"
+                  allExpanded ? "Recolher todas as mensagens" : "Expandir todas as mensagens"
                 }
                 onClick={toggleAll}
                 size="iconXs"

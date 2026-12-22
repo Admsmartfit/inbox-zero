@@ -9,18 +9,18 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Update Inbox Zero Desktop",
+  title: "Atualizar o Inbox Zero Desktop",
 };
 
 export default function DesktopUpdateRequiredPage() {
   return (
     <BasicLayout>
       <ErrorPage
-        title="Update the desktop app to sign in"
-        description="This version of Inbox Zero Desktop can no longer complete sign-in. Download the latest version, reopen the app, and try signing in again."
+        title="Atualize o app para computador para entrar"
+        description="Esta versão do Inbox Zero Desktop não consegue mais concluir o login. Baixe a versão mais recente, reabra o app e tente entrar novamente."
         button={
           <Button asChild>
-            <Link href="/download">Download the latest desktop app</Link>
+            <Link href="/download">Baixar o app mais recente para computador</Link>
           </Button>
         }
       />

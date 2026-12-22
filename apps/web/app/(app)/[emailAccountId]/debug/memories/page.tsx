@@ -102,10 +102,10 @@ export default function DebugMemoriesPage() {
                 <p className="mt-2 text-sm">{memory.content}</p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
                   <span>
-                    Created {new Date(memory.createdAt).toLocaleString()}
+                    Criado {new Date(memory.createdAt).toLocaleString()}
                   </span>
                   <span>
-                    Updated {new Date(memory.updatedAt).toLocaleString()}
+                    Atualizado {new Date(memory.updatedAt).toLocaleString()}
                   </span>
                 </div>
               </div>

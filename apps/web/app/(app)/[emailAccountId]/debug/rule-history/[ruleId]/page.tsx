@@ -114,7 +114,7 @@ export default async function RuleHistoryPage(props: {
                       <div className="flex gap-2">
                         <dt className="font-medium">Status:</dt>
                         <dd>
-                          {history.enabled ? "Enabled" : "Disabled"}
+                          {history.enabled ? "Ativada" : "Desativada"}
                           {history.automate && " • Automated"}
                           {history.runOnThreads && " • Runs on threads"}
                         </dd>
@@ -172,7 +172,7 @@ export default async function RuleHistoryPage(props: {
 
                   {history.actions && (
                     <div>
-                      <h4 className="mb-1 font-semibold">Actions</h4>
+                      <h4 className="mb-1 font-semibold">Ações</h4>
                       <div className="space-y-1">
                         {(
                           history.actions as Array<

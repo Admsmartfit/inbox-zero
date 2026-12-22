@@ -75,7 +75,7 @@ function MailQueue({ emailAccountId }: { emailAccountId: string }) {
     <PageWrapper className="space-y-6 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <PageHeading>Mail queue</PageHeading>
+          <PageHeading>Fila de e-mails</PageHeading>
           <p className="mt-2 text-sm text-muted-foreground">
             Engine operations for this account in this browser. Refreshes every
             2 seconds while open.
@@ -84,7 +84,7 @@ function MailQueue({ emailAccountId }: { emailAccountId: string }) {
         <div className="flex gap-2">
           <Button variant="outline" asChild>
             <Link href={prefixPath(emailAccountId, "/debug")}>
-              Back to debug
+              Voltar à depuração
             </Link>
           </Button>
           <Button
@@ -92,7 +92,7 @@ function MailQueue({ emailAccountId }: { emailAccountId: string }) {
             disabled={isValidating || !client}
             onClick={() => mutate()}
           >
-            Refresh
+            Atualizar
           </Button>
         </div>
       </div>
@@ -131,7 +131,7 @@ function MailQueue({ emailAccountId }: { emailAccountId: string }) {
                 <CardContent>
                   <p>{connectionLabel(data.connection, data.online)}</p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Updated {formatTime(data.readAt)}
+                    Atualizado {formatTime(data.readAt)}
                   </p>
                 </CardContent>
               </Card>
@@ -193,11 +193,11 @@ function MailQueue({ emailAccountId }: { emailAccountId: string }) {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Action</TableHead>
+                    <TableHead>Ação</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead>Messages</TableHead>
-                    <TableHead>Conversations</TableHead>
-                    <TableHead>Details</TableHead>
+                    <TableHead>Mensagens</TableHead>
+                    <TableHead>Conversas</TableHead>
+                    <TableHead>Detalhes</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody className="[&_td]:align-top">
@@ -255,7 +255,7 @@ function MailQueue({ emailAccountId }: { emailAccountId: string }) {
             )}
             {data.matchingCount > limit && (
               <Button variant="outline" onClick={() => setLimit(limit + 50)}>
-                Show more
+                Mostrar mais
               </Button>
             )}
           </>

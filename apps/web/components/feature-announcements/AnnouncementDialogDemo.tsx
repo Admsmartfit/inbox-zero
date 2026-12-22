@@ -37,7 +37,7 @@ function getDemoAnnouncement(): Announcement {
       "Track replies and get reminded about unanswered emails. Never let an important email slip through the cracks.",
     image: <FollowUpRemindersIllustration />,
     link: "/automation?tab=settings",
-    secondaryLink: { href: "/#", label: "Learn more" },
+    secondaryLink: { href: "/#", label: "Saiba mais" },
     publishedAt: "2026-01-15T00:00:00Z",
     details: [
       {

@@ -41,7 +41,7 @@ export function useSlackConnect({
         });
 
         if (!result?.serverError && !result?.validationErrors) {
-          toastSuccess({ description: "Slack connected" });
+          toastSuccess({ description: "Slack conectado" });
           onConnected?.();
           return;
         }
@@ -56,13 +56,13 @@ export function useSlackConnect({
 
         if (linkError.includes("Could not find your Slack account")) {
           toastInfo({
-            title: "Email not found in Slack",
-            description: "Redirecting to Slack authorization...",
+            title: "E-mail não encontrado no Slack",
+            description: "Redirecionando para a autorização do Slack...",
           });
         } else {
           toastInfo({
-            title: "Continue in Slack",
-            description: "Redirecting to Slack authorization...",
+            title: "Continuar no Slack",
+            description: "Redirecionando para a autorização do Slack...",
           });
         }
         // Always fall through to OAuth so the user isn't stuck.
@@ -75,7 +75,7 @@ export function useSlackConnect({
       }
     } catch (error) {
       captureException(error, { extra: { context: "Slack connect" } });
-      toastError({ description: "Failed to connect Slack" });
+      toastError({ description: "Falha ao conectar o Slack" });
     } finally {
       connectingRef.current = false;
       setConnecting(false);

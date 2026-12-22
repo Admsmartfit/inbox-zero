@@ -30,7 +30,7 @@ export function EmailOtpForm({ callbackURL }: { callbackURL: string }) {
         });
         if (result.error) {
           setError(
-            "Could not send a code. Please wait a minute and try again.",
+            "Não foi possível enviar o código. Aguarde um minuto e tente novamente.",
           );
           return;
         }
@@ -42,14 +42,14 @@ export function EmailOtpForm({ callbackURL }: { callbackURL: string }) {
         });
         if (result.error) {
           setError(
-            "Invalid or expired code. Check the code or request a new one.",
+            "Código inválido ou expirado. Confira o código ou solicite um novo.",
           );
           return;
         }
         redirectToSafeUrl(callbackURL);
       }
     } catch {
-      setError("Unable to sign in. Please try again.");
+      setError("Não foi possível entrar. Tente novamente.");
     }
   });
 
@@ -57,17 +57,17 @@ export function EmailOtpForm({ callbackURL }: { callbackURL: string }) {
     <form className="space-y-6" onSubmit={submit}>
       <div className="space-y-2 text-center">
         <h1 className="font-title text-2xl">
-          {sentTo ? "Check your email" : "Sign in with email"}
+          {sentTo ? "Verifique seu e-mail" : "Entrar com e-mail"}
         </h1>
         <p className="text-sm text-muted-foreground">
           {sentTo
-            ? "Enter your 6-digit code."
-            : "Email sign-in must be enabled in Settings."}
+            ? "Digite seu código de 6 dígitos."
+            : "O login por e-mail precisa estar ativado nas Configurações."}
         </p>
       </div>
       {sentTo ? (
         <div className="space-y-2">
-          <Label htmlFor="login-code">Sign-in code</Label>
+          <Label htmlFor="login-code">Código de acesso</Label>
           <Input
             id="login-code"
             autoComplete="one-time-code"
@@ -80,7 +80,7 @@ export function EmailOtpForm({ callbackURL }: { callbackURL: string }) {
         </div>
       ) : (
         <div className="space-y-2">
-          <Label htmlFor="login-email">Email</Label>
+          <Label htmlFor="login-email">E-mail</Label>
           <Input
             id="login-email"
             type="email"
@@ -96,7 +96,7 @@ export function EmailOtpForm({ callbackURL }: { callbackURL: string }) {
         </p>
       )}
       <Button className="w-full" type="submit" loading={isSubmitting}>
-        {sentTo ? "Sign in" : "Send code"}
+        {sentTo ? "Entrar" : "Enviar código"}
       </Button>
       {sentTo ? (
         <Button
@@ -110,14 +110,14 @@ export function EmailOtpForm({ callbackURL }: { callbackURL: string }) {
             resetField("code");
           }}
         >
-          Back
+          Voltar
         </Button>
       ) : (
         <Button className="w-full" variant="ghost" asChild>
           <Link
             href={buildRedirectUrl("/login/options", { next: callbackURL })}
           >
-            Back
+            Voltar
           </Link>
         </Button>
       )}

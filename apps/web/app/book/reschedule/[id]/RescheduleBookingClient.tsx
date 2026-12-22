@@ -151,15 +151,15 @@ export function RescheduleBookingClient({
     <BookingShell>
       <div className="border-b bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-950 dark:text-amber-200 sm:px-6">
         <div>
-          Rescheduling your{" "}
+          Reagendando seu compromisso de{" "}
           <strong>{formatLongDateTime(booking.startTime, timezone)}</strong>{" "}
-          booking — pick a new time below.
+          — escolha um novo horário abaixo.
         </div>
         <a
           href={cancelHref}
           className="mt-1 inline-block font-medium underline"
         >
-          Cancel this booking instead
+          Prefiro cancelar este agendamento
         </a>
       </div>
       <PickTimeStep
@@ -232,7 +232,7 @@ function ConfirmRescheduleStep({
             className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3" />
-            Back
+            Voltar
           </button>
         }
       />
@@ -241,16 +241,16 @@ function ConfirmRescheduleStep({
         className="min-w-0 border-t p-4 sm:p-6 md:border-l md:border-t-0 md:p-7"
       >
         <h2 className="text-xl font-medium tracking-tight text-foreground">
-          Confirm new time
+          Confirmar novo horário
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Your meeting will move to:
+          Sua reunião será transferida para:
         </p>
         <p className="mt-2 text-base font-medium text-foreground">
           {formatLongDateTime(slot.startTime, timezone)}
         </p>
         <p className="mt-3 text-xs text-muted-foreground">
-          Previously: {formatLongDateTime(previousStartTime, timezone)}
+          Antes: {formatLongDateTime(previousStartTime, timezone)}
         </p>
 
         {error ? <p className="mt-4 text-sm text-red-500">{error}</p> : null}
@@ -260,7 +260,7 @@ function ConfirmRescheduleStep({
             href={cancelHref}
             className="text-center text-sm font-medium text-muted-foreground underline hover:text-foreground"
           >
-            Cancel instead
+            Prefiro cancelar
           </a>
           <Button
             type="submit"
@@ -268,7 +268,7 @@ function ConfirmRescheduleStep({
             variant="primaryBlack"
             className="w-full shrink-0 sm:w-auto"
           >
-            Confirm reschedule
+            Confirmar reagendamento
             <ArrowRight className="ml-2 size-3.5" />
           </Button>
         </div>
@@ -296,8 +296,7 @@ function RescheduleSuccessCard({
       <div className="min-w-0 border-t p-4 sm:p-6 md:border-l md:border-t-0 md:p-7">
         <div className="flex items-start gap-2.5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 dark:border-green-900 dark:bg-green-950 dark:text-green-300">
           <Check className="mt-0.5 size-4 shrink-0" />
-          Your booking has been rescheduled. An updated calendar invite is on
-          its way.
+          Seu agendamento foi alterado. Um convite de calendário atualizado está a caminho.
         </div>
         <h2 className="mt-6 text-xl font-medium tracking-tight text-foreground">
           {bookingLink.title} rescheduled

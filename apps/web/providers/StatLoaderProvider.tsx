@@ -117,10 +117,10 @@ export function StatLoaderProvider(props: { children: React.ReactNode }) {
           emailAccountId,
           loadBefore: options.loadBefore,
         });
-        if (options.showToast) toastSuccess({ description: "Stats loaded!" });
+        if (options.showToast) toastSuccess({ description: "Estatísticas carregadas!" });
       } catch (error) {
         if (options.showToast)
-          toastError({ description: "Error loading stats." });
+          toastError({ description: "Erro ao carregar estatísticas." });
         throw error;
       } finally {
         setLoadingCounts((counts) => ({
@@ -179,14 +179,14 @@ export function StatLoaderProvider(props: { children: React.ReactNode }) {
           i++;
         }
         if (signal.aborted) return;
-        if (options.showToast) toastSuccess({ description: "Stats loaded!" });
+        if (options.showToast) toastSuccess({ description: "Estatísticas carregadas!" });
       } catch (error) {
         if (!options.showToast) return;
         toastError({
           description:
             error instanceof StatsRateLimitError
               ? t`Your email provider kept limiting requests, so loading stopped. Try again in a few minutes.`
-              : "Error loading stats.",
+              : "Erro ao carregar estatísticas.",
         });
       }
     },

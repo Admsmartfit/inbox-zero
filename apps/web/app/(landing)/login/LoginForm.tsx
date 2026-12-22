@@ -90,7 +90,7 @@ export function LoginForm({
       const description = getSocialSignInErrorMessage(error);
       logger.error("Error signing in with Google", { error });
       toastError({
-        title: "Error signing in with Google",
+        title: "Erro ao entrar com o Google",
         description,
       });
     } finally {
@@ -121,7 +121,7 @@ export function LoginForm({
               height={24}
               unoptimized
             />
-            <span className="ml-2">Sign in with Google</span>
+            <span className="ml-2">Entrar com o Google</span>
           </span>
         </Button>
       ) : null}
@@ -140,7 +140,7 @@ export function LoginForm({
               height={24}
               unoptimized
             />
-            <span className="ml-2">Sign in with Microsoft</span>
+            <span className="ml-2">Entrar com a Microsoft</span>
           </span>
         </Button>
       ) : null}
@@ -161,7 +161,7 @@ export function LoginForm({
             })
           }
         >
-          Continue with Apple
+          Continuar com a Apple
         </UIButton>
       ) : null}
 
@@ -172,7 +172,7 @@ export function LoginForm({
               next: callbackURL,
             })}
           >
-            Reviewer sign in (email & password)
+            Login de revisor (e-mail e senha)
           </Link>
         </UIButton>
       ) : null}
@@ -183,7 +183,7 @@ export function LoginForm({
             <Link
               href={buildRedirectUrl("/login/email", { next: callbackURL })}
             >
-              Email code (existing accounts)
+              Código por e-mail (contas existentes)
             </Link>
           </UIButton>
           {showSsoLogin && (
@@ -191,14 +191,14 @@ export function LoginForm({
               <Link
                 href={buildRedirectUrl("/login/sso", { next: callbackURL })}
               >
-                Continue with SSO
+                Continuar com SSO
               </Link>
             </UIButton>
           )}
           {otherOptions && (
             <UIButton variant="ghost" size="lg" asChild>
               <Link href={buildRedirectUrl("/login", { next: callbackURL })}>
-                Back
+                Voltar
               </Link>
             </UIButton>
           )}
@@ -208,7 +208,7 @@ export function LoginForm({
           <Link
             href={buildRedirectUrl("/login/options", { next: callbackURL })}
           >
-            Other options
+            Outras opções
           </Link>
         </UIButton>
       )}
@@ -270,7 +270,7 @@ async function handleSocialSignIn({
     const description = getSocialSignInErrorMessage(error);
     logger.error(`Error signing in with ${providerName}`, { error });
     toastError({
-      title: `Error signing in with ${providerName}`,
+      title: `Erro ao entrar com ${providerName}`,
       description,
     });
   } finally {
@@ -281,13 +281,13 @@ async function handleSocialSignIn({
 function getSocialSignInErrorMessage(error: unknown) {
   if (error instanceof Error && error.message) {
     if (isNetworkSignInError(error.message)) {
-      return "Could not start sign-in. Please check that this app is opened from its configured public URL, then try again.";
+      return "Não foi possível iniciar o login. Verifique se o app foi aberto pela URL pública configurada e tente novamente.";
     }
 
     return error.message;
   }
 
-  return "Please try again or contact support.";
+  return "Tente novamente ou fale com o suporte.";
 }
 
 function getSignInErrorCode(error: unknown) {

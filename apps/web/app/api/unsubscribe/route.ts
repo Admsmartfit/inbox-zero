@@ -20,9 +20,9 @@ export const GET = withError("unsubscribe", async (request) => {
   if (!emailToken) {
     return createUnsubscribeResponse(request, {
       status: 400,
-      title: "Link unavailable",
+      title: "Link indisponível",
       message:
-        "This unsubscribe link is invalid or has already been used. Request a new email to try again.",
+        "Este link de cancelamento é inválido ou já foi usado. Solicite um novo e-mail para tentar novamente.",
       json: {
         error:
           "Invalid unsubscribe token. You might have already unsubscribed.",
@@ -41,8 +41,8 @@ export const POST = withError("unsubscribe", async (request) => {
   if (!token) {
     return createUnsubscribeResponse(request, {
       status: 400,
-      title: "Invalid unsubscribe request",
-      message: "This unsubscribe request is missing the required token.",
+      title: "Solicitação inválida",
+      message: "Falta o código de validação nesta solicitação de cancelamento.",
       json: { error: "Token is required" },
     });
   }
@@ -51,9 +51,9 @@ export const POST = withError("unsubscribe", async (request) => {
   if (!emailToken) {
     return createUnsubscribeResponse(request, {
       status: 400,
-      title: "Link unavailable",
+      title: "Link indisponível",
       message:
-        "This unsubscribe link is invalid or has already been used. Request a new email to try again.",
+        "Este link de cancelamento é inválido ou já foi usado. Solicite um novo e-mail para tentar novamente.",
       json: {
         error:
           "Invalid unsubscribe token. You might have already unsubscribed.",
@@ -83,9 +83,9 @@ export const POST = withError("unsubscribe", async (request) => {
 
     return createUnsubscribeResponse(request, {
       status: 500,
-      title: "Unsubscribe failed",
+      title: "Falha ao cancelar a inscrição",
       message:
-        "We couldn't update your email preferences right now. Visit Settings to unsubscribe manually.",
+        "Não foi possível atualizar suas preferências agora. Acesse as Configurações para cancelar manualmente.",
       json: {
         success: false,
         message:
@@ -108,8 +108,8 @@ export const POST = withError("unsubscribe", async (request) => {
 
   return createUnsubscribeResponse(request, {
     status: 200,
-    title: "You're unsubscribed",
-    message: "Email updates like this have been turned off for your account.",
+    title: "Inscrição cancelada",
+    message: "E-mails como este foram desativados para sua conta.",
     json: { success: true },
   });
 });
@@ -179,12 +179,12 @@ function getHtmlHeaders() {
 
 function renderConfirmationPage(token: string) {
   return `<!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>Confirm unsubscribe</title>
+    <title>Confirmar cancelamento</title>
     <style>
       body {
         margin: 0;
@@ -229,11 +229,11 @@ function renderConfirmationPage(token: string) {
   </head>
   <body>
     <main>
-      <h1>Confirm unsubscribe</h1>
-      <p>Click the button below to stop email updates like this from Inbox Zero.</p>
+      <h1>Confirmar cancelamento</h1>
+      <p>Clique no botão abaixo para deixar de receber e-mails como este do Inbox Zero.</p>
       <form method="POST" action="/api/unsubscribe">
         <input type="hidden" name="token" value="${escapeHtml(token)}" />
-        <button type="submit">Unsubscribe</button>
+        <button type="submit">Cancelar inscrição</button>
       </form>
     </main>
   </body>
@@ -242,7 +242,7 @@ function renderConfirmationPage(token: string) {
 
 function renderStatusPage(title: string, message: string) {
   return `<!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

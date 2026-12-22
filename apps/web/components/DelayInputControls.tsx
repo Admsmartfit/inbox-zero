@@ -51,13 +51,13 @@ export function DelayInputControls({
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="minutes">
-            {value === 1 ? "Minute" : "Minutes"}
+            {value === 1 ? "Minuto" : "Minutos"}
           </SelectItem>
           <SelectItem value="hours">
-            {value === 60 ? "Hour" : "Hours"}
+            {value === 60 ? "Hora" : "Horas"}
           </SelectItem>
           <SelectItem value="days">
-            {value === 1440 ? "Day" : "Days"}
+            {value === 1440 ? "Dia" : "Dias"}
           </SelectItem>
         </SelectContent>
       </Select>

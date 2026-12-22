@@ -38,17 +38,17 @@ export default async function McpConsentPage({
       <main className="mx-auto flex min-h-screen max-w-md items-center px-4 py-12">
         <Card className="w-full">
           <CardHeader>
-            <CardTitle>Sign in with Google or Microsoft</CardTitle>
+            <CardTitle>Entre com o Google ou a Microsoft</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Email code sign-in can't authorize apps.
+              O login por código de e-mail não pode autorizar aplicativos.
             </p>
             <Link
               href="/settings"
               className="text-sm text-muted-foreground underline"
             >
-              Settings
+              Configurações
             </Link>
           </CardContent>
         </Card>

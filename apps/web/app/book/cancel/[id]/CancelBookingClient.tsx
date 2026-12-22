@@ -50,7 +50,7 @@ export function CancelBookingClient({
       setError(
         cancelError instanceof Error
           ? cancelError.message
-          : "Failed to cancel booking",
+          : "Falha ao cancelar o agendamento",
       );
     }
   };
@@ -63,12 +63,12 @@ export function CancelBookingClient({
     <main className="min-h-screen bg-muted/30 px-4 py-10">
       <div className="mx-auto max-w-2xl space-y-5">
         <h1 className="text-2xl font-medium tracking-tight text-foreground">
-          Cancel booking
+          Cancelar agendamento
         </h1>
         <Card>
           <CardContent className="p-5">
             {done ? (
-              <p className="text-sm text-muted-foreground">Booking canceled.</p>
+              <p className="text-sm text-muted-foreground">Agendamento cancelado.</p>
             ) : bookingToken ? (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <Input
@@ -76,28 +76,28 @@ export function CancelBookingClient({
                   autosizeTextarea
                   rows={3}
                   name="reason"
-                  label="Reason"
+                  label="Motivo"
                   registerProps={register("reason")}
                   error={errors.reason}
                 />
                 {error ? <p className="text-sm text-red-500">{error}</p> : null}
                 <div className="flex flex-wrap items-center gap-3">
                   <Button type="submit" loading={isSubmitting}>
-                    Cancel booking
+                    Cancelar agendamento
                   </Button>
                   {rescheduleHref ? (
                     <a
                       href={rescheduleHref}
                       className="text-sm font-medium text-blue-600 underline"
                     >
-                      Reschedule instead
+                      Prefiro reagendar
                     </a>
                   ) : null}
                 </div>
               </form>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Booking management token is missing.
+                O token de gerenciamento do agendamento está ausente.
               </p>
             )}
           </CardContent>

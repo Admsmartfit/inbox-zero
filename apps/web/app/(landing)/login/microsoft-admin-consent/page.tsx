@@ -10,7 +10,7 @@ import { BRAND_NAME, SUPPORT_EMAIL, getBrandTitle } from "@/utils/branding";
 
 export const metadata: Metadata = {
   title: getBrandTitle("Microsoft admin consent"),
-  description: `Approve ${BRAND_NAME} for your Microsoft 365 organization.`,
+  description: `Aprove o ${BRAND_NAME} para sua organização do Microsoft 365.`,
   alternates: { canonical: "/login/microsoft-admin-consent" },
 };
 
@@ -26,12 +26,10 @@ export default async function MicrosoftAdminConsentPage(props: {
         <section className="max-w-xl">
           <Logo className="mb-12 h-auto w-56 text-primary" />
           <h1 className="font-title text-4xl font-semibold tracking-normal text-foreground sm:text-5xl">
-            Approve {BRAND_NAME} for your organization
+            Aprovar o {BRAND_NAME} para sua organização
           </h1>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Grant tenant-wide Microsoft admin consent so users in your
-            organization can connect their own Outlook mailboxes without each
-            approval being blocked by IT.
+            Conceda o consentimento de administrador da Microsoft para toda a organização, para que os usuários conectem suas próprias caixas do Outlook sem que cada aprovação seja bloqueada pela TI.
           </p>
 
           <AdminConsentStatus
@@ -59,15 +57,15 @@ export default async function MicrosoftAdminConsentPage(props: {
                     unoptimized
                   />
                   <span className="ml-3">
-                    Grant Admin Consent with Microsoft
+                    Conceder consentimento de administrador na Microsoft
                   </span>
                 </a>
               </Button>
             ) : (
               <AlertBasic
                 variant="destructive"
-                title="Microsoft login is not configured"
-                description={`Set up Microsoft OAuth before granting admin consent. Contact ${SUPPORT_EMAIL} if you need help.`}
+                title="O login da Microsoft não está configurado"
+                description={`Configure o OAuth da Microsoft antes de conceder o consentimento de administrador. Se precisar de ajuda, escreva para ${SUPPORT_EMAIL}.`}
               />
             )}
 
@@ -76,7 +74,7 @@ export default async function MicrosoftAdminConsentPage(props: {
                 href="/login"
                 className="font-medium text-foreground hover:underline"
               >
-                Back to sign in
+                Voltar ao login
               </Link>
             </p>
           </div>
@@ -104,20 +102,20 @@ export default async function MicrosoftAdminConsentPage(props: {
 
 const ADMIN_CONSENT_POINTS = [
   {
-    title: "Microsoft 365 integration",
-    description: "Works with your existing Microsoft Entra organization.",
+    title: "Integração com o Microsoft 365",
+    description: "Funciona com sua organização atual do Microsoft Entra.",
   },
   {
-    title: "Tenant-wide approval",
-    description: "Approves the Microsoft permissions once for eligible users.",
+    title: "Aprovação para toda a organização",
+    description: "Aprova as permissões da Microsoft uma única vez para os usuários elegíveis.",
   },
   {
-    title: "User-level connection",
-    description: "Each user still signs in and connects their own mailbox.",
+    title: "Conexão por usuário",
+    description: "Cada usuário ainda entra e conecta a própria caixa de e-mail.",
   },
   {
-    title: "Admin control",
-    description: "Manage access later from Microsoft Entra Enterprise Apps.",
+    title: "Controle do administrador",
+    description: "Gerencie o acesso depois em Aplicativos Empresariais do Microsoft Entra.",
   },
 ] as const;
 
@@ -133,8 +131,8 @@ function AdminConsentStatus({
       <AlertBasic
         className="mt-8"
         variant="success"
-        title="Admin consent granted"
-        description="Users in your organization can now sign in with Microsoft and connect their own Outlook mailbox."
+        title="Consentimento de administrador concedido"
+        description="Os usuários da sua organização já podem entrar com a Microsoft e conectar a própria caixa do Outlook."
       />
     );
   }
@@ -145,8 +143,8 @@ function AdminConsentStatus({
     <AlertBasic
       className="mt-8"
       variant="destructive"
-      title="Admin consent was not completed"
-      description="Try again with a Microsoft 365 admin account that is allowed to grant tenant-wide consent."
+      title="O consentimento de administrador não foi concluído"
+      description="Tente novamente com uma conta de administrador do Microsoft 365 autorizada a conceder consentimento para toda a organização."
     />
   );
 }

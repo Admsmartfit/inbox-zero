@@ -394,7 +394,7 @@ export function EmailMessage({
           {!isDraftRow && threadTranslation?.loading && (
             <p className="mb-3 flex items-center gap-1.5 text-muted-foreground text-xs">
               <LoadingMiniSpinner />
-              Translating…
+              Traduzindo…
             </p>
           )}
           {!isDraftRow && translation && (
@@ -633,7 +633,7 @@ function MessageHeader({
               <EmailDetails message={message}>
                 <Button
                   aria-expanded
-                  aria-label="Hide details"
+                  aria-label="Ocultar detalhes"
                   onClick={toggleDetails}
                   size="iconXs"
                   variant="ghostMuted"
@@ -645,7 +645,7 @@ function MessageHeader({
           ) : (
             <button
               aria-expanded={false}
-              aria-label="Show details"
+              aria-label="Mostrar detalhes"
               className="group/details flex min-w-0 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={toggleDetails}
               type="button"
@@ -666,9 +666,9 @@ function MessageHeader({
             </button>
           )}
           {canResearchSender && (
-            <Tooltip content="View public profile">
+            <Tooltip content="Ver perfil público">
               <Button
-                aria-label={`View public profile for ${senderName}`}
+                aria-label={`Ver perfil público de ${senderName}`}
                 className="transition-opacity focus-visible:opacity-100 group-hover/message:opacity-100 sm:opacity-0"
                 onClick={(event) => {
                   event.stopPropagation();
@@ -694,7 +694,7 @@ function MessageHeader({
 
       {hasDraft &&
         (!expanded || message.labelIds?.includes(GmailLabel.DRAFT)) && (
-          <span className="shrink-0 text-primary text-xs">Draft</span>
+          <span className="shrink-0 text-primary text-xs">Rascunho</span>
         )}
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -709,18 +709,18 @@ function MessageHeader({
                     variant="ghostMuted"
                   >
                     <ReplyIcon className="size-3.5" />
-                    <span className="sr-only">Reply</span>
+                    <span className="sr-only">Responder</span>
                   </Button>
                 </Tooltip>
                 {canReplyAll && (
-                  <Tooltip content="Reply all">
+                  <Tooltip content="Responder a todos">
                     <Button
                       onClick={compose(onReplyAll)}
                       size="iconXs"
                       variant="ghostMuted"
                     >
                       <ReplyAllIcon className="size-3.5" />
-                      <span className="sr-only">Reply all</span>
+                      <span className="sr-only">Responder a todos</span>
                     </Button>
                   </Tooltip>
                 )}
@@ -731,7 +731,7 @@ function MessageHeader({
                     variant="ghostMuted"
                   >
                     <ForwardIcon className="size-3.5" />
-                    <span className="sr-only">Forward</span>
+                    <span className="sr-only">Encaminhar</span>
                   </Button>
                 </Tooltip>
               </>
@@ -932,10 +932,10 @@ function ReplyPanel({
     return (
       <div className="mt-5 flex gap-2">
         <Button onClick={refetch} size="sm" variant="outline">
-          Load message to forward
+          Carregar mensagem para encaminhar
         </Button>
         <Button onClick={onCloseCompose} size="sm" variant="ghost">
-          Cancel
+          Cancelar
         </Button>
       </div>
     );
@@ -1119,9 +1119,9 @@ function TranslationNotice({
 }) {
   const { emailAccountId } = useAccount();
   const translateThread = useTranslateThread();
-  let status = "Showing original";
+  let status = "Exibindo o original";
   if (!showOriginal) {
-    status = languageName ? `Translated from ${languageName}` : "Translated";
+    status = languageName ? `Traduzido do idioma ${languageName}` : "Traduzido";
   }
 
   return (
@@ -1140,7 +1140,7 @@ function TranslationNotice({
         }}
         type="button"
       >
-        {showOriginal ? "Show translation" : "Show original"}
+        {showOriginal ? "Mostrar tradução" : "Mostrar original"}
       </button>
     </p>
   );
@@ -1154,7 +1154,7 @@ function MessageBodyLoading() {
       role="status"
     >
       <LoadingMiniSpinner />
-      Loading message…
+      Carregando mensagem…
     </p>
   );
 }

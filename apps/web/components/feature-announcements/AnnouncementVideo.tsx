@@ -30,7 +30,7 @@ export function AnnouncementVideo({
       ) : (
         <button
           type="button"
-          aria-label={`Play video: ${title}`}
+          aria-label={`Reproduzir vídeo: ${title}`}
           onClick={() => setPlaying(true)}
           className="group absolute inset-0"
         >

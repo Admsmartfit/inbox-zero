@@ -44,10 +44,10 @@ export function LabelCombobox({
       }}
       search={search}
       onSearch={setSearch}
-      placeholder={selectedLabel?.name || "Select a label"}
+      placeholder={selectedLabel?.name || "Selecione um marcador"}
       emptyText={
         <div>
-          <div>No labels</div>
+          <div>Nenhum marcador</div>
           {search && (
             <Button
               className="mt-2"
@@ -89,7 +89,7 @@ export function LabelCombobox({
                 );
               }}
             >
-              {`Create "${search}" label`}
+              {`Criar o marcador "${search}"`}
             </Button>
           )}
         </div>

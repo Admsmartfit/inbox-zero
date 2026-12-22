@@ -211,7 +211,7 @@ function DetailsStep({
     event.preventDefault();
     setError(null);
     if (!name.trim() || !email.trim()) {
-      setError("Name and email are required.");
+      setError("Nome e e-mail são obrigatórios.");
       return;
     }
     await onSubmit({ name, email, note }, (message) => setError(message));
@@ -230,7 +230,7 @@ function DetailsStep({
             className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3" />
-            Back
+            Voltar
           </button>
         }
       />
@@ -239,14 +239,14 @@ function DetailsStep({
         className="min-w-0 border-t p-4 sm:p-6 md:border-l md:border-t-0 md:p-7"
       >
         <h2 className="text-xl font-medium tracking-tight text-foreground">
-          Enter your details
+          Informe seus dados
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          We'll send a calendar invite to your email.
+          Enviaremos um convite de calendário para seu e-mail.
         </p>
 
         <div className="mt-6 flex flex-col gap-4">
-          <FormField label="Your name" required>
+          <FormField label="Seu nome" required>
             <Input
               type="text"
               value={name}
@@ -254,7 +254,7 @@ function DetailsStep({
               required
             />
           </FormField>
-          <FormField label="Email" required>
+          <FormField label="E-mail" required>
             <Input
               type="email"
               value={email}
@@ -262,7 +262,7 @@ function DetailsStep({
               required
             />
           </FormField>
-          <FormField label="What would you like to discuss?" optional>
+          <FormField label="Sobre o que você gostaria de conversar?" optional>
             <Textarea
               value={note}
               onChange={(event) => setNote(event.target.value)}
@@ -275,7 +275,7 @@ function DetailsStep({
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <p className="text-xs text-muted-foreground sm:min-w-0 sm:flex-1 sm:pr-2">
-            By confirming, you agree to receive a calendar invite and reminders.
+            Ao confirmar, você concorda em receber um convite de calendário e lembretes.
           </p>
           <Button
             type="submit"
@@ -283,7 +283,7 @@ function DetailsStep({
             variant="primaryBlack"
             className="w-full shrink-0 sm:w-auto"
           >
-            Confirm booking
+            Confirmar agendamento
             <ArrowRight className="ml-2 size-3.5" />
           </Button>
         </div>
@@ -311,32 +311,32 @@ function BookingSuccessCard({
       <div className="min-w-0 border-t p-4 sm:p-6 md:border-l md:border-t-0 md:p-7">
         <div className="flex items-start gap-2.5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700 dark:border-green-900 dark:bg-green-950 dark:text-green-300">
           <Check className="mt-0.5 size-4 shrink-0" />
-          You're booked. A calendar invite is on its way.
+          Agendamento confirmado. Um convite de calendário está a caminho.
         </div>
         <h2 className="mt-6 text-xl font-medium tracking-tight text-foreground">
-          {bookingLink.title} confirmed
+          {bookingLink.title} confirmado
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {formatLongDateTime(success.startTime, timezone)}
         </p>
         {success.rescheduleUrl || success.cancelUrl ? (
           <p className="mt-4 text-sm">
-            Need to make a change?{" "}
+            Precisa alterar algo?{" "}
             {success.rescheduleUrl ? (
               <a
                 href={success.rescheduleUrl}
                 className="font-medium text-blue-600 underline"
               >
-                Reschedule
+                Reagendar
               </a>
             ) : null}
-            {success.rescheduleUrl && success.cancelUrl ? " or " : null}
+            {success.rescheduleUrl && success.cancelUrl ? " ou " : null}
             {success.cancelUrl ? (
               <a
                 href={success.cancelUrl}
                 className="font-medium text-blue-600 underline"
               >
-                cancel booking
+                cancelar agendamento
               </a>
             ) : null}
             .
@@ -366,7 +366,7 @@ function FormField({
         {label}
         {required ? <span className="text-red-500"> *</span> : null}
         {optional ? (
-          <span className="text-muted-foreground"> (optional)</span>
+          <span className="text-muted-foreground"> (opcional)</span>
         ) : null}
       </div>
       {children}

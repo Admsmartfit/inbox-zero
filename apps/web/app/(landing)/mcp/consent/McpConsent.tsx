@@ -62,7 +62,7 @@ export function McpConsent({
       setError(
         error instanceof Error
           ? error.message
-          : "Could not authorize this application.",
+          : "Não foi possível autorizar este aplicativo.",
       );
       setBusy(false);
     }
@@ -72,7 +72,7 @@ export function McpConsent({
     <main className="mx-auto flex min-h-screen max-w-md items-center px-4 py-12">
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Connect {clientName}?</CardTitle>
+          <CardTitle>Conectar {clientName}?</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <fieldset className="space-y-4" disabled={busy}>
@@ -111,14 +111,14 @@ export function McpConsent({
               disabled={busy}
               onClick={() => respond(false)}
             >
-              Deny
+              Negar
             </Button>
             <Button
               type="button"
               disabled={busy || selected.length === 0}
               onClick={() => respond(true)}
             >
-              Allow
+              Permitir
             </Button>
           </div>
         </CardContent>
@@ -131,16 +131,16 @@ function permissionLabel(scope: string, mailboxTools: boolean) {
   switch (scope) {
     case "mcp:read":
       return mailboxTools
-        ? "Read and search mail (required)"
-        : "View rules and statistics (required)";
+        ? "Ler e buscar e-mails (obrigatório)"
+        : "Ver regras e estatísticas (obrigatório)";
     case "mcp:write":
       return mailboxTools
-        ? "Create drafts, organize mail, and manage rules"
-        : "Manage rules, including rules that act on your mail";
+        ? "Criar rascunhos, organizar e-mails e gerenciar regras"
+        : "Gerenciar regras, inclusive as que agem nos seus e-mails";
     case "mcp:send":
-      return "Send email";
+      return "Enviar e-mails";
     case "offline_access":
-      return "Stay connected when you are away";
+      return "Manter a conexão quando você estiver ausente";
     default:
       return scope;
   }

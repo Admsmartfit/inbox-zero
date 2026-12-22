@@ -130,3 +130,6 @@ _apalache-out/
 /apps/web/locales/messages.pot
 # SWC plugin cache (Lingui macros)
 /apps/web/.swc/
+
+# Registro do instalar.sh
+/instalacao.log

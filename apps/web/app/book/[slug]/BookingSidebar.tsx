@@ -109,7 +109,7 @@ export function BookingSidebar({
         rel="noopener noreferrer"
         className="mt-auto flex items-center gap-1.5 border-t pt-4 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
-        Powered by
+        Desenvolvido com
         <Image
           src={BRAND_ICON_URL}
           alt={`${BRAND_NAME} icon`}
@@ -177,9 +177,9 @@ function TimezonePicker({
         align="start"
       >
         <Command>
-          <CommandInput placeholder="Search timezone..." />
+          <CommandInput placeholder="Buscar fuso horário..." />
           <CommandList>
-            <CommandEmpty>No timezone found.</CommandEmpty>
+            <CommandEmpty>Nenhum fuso horário encontrado.</CommandEmpty>
             <CommandGroup>
               {timezones.map(({ zone, offsetLabel }) => (
                 <CommandItem

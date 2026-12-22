@@ -38,7 +38,7 @@ export class ErrorBoundary extends Component<
   }
   render() {
     if (this.state.hasError)
-      return this.props.fallback ?? <div>Something went wrong :(</div>;
+      return this.props.fallback ?? <div>Algo deu errado :(</div>;
 
     return this.props.children;
   }

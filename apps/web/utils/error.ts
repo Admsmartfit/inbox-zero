@@ -12,6 +12,7 @@ import {
 } from "@/utils/email/rate-limit-mode-error";
 import { extractErrorInfo } from "@/utils/gmail/retry";
 import { createScopedLogger, type Logger } from "@/utils/logger";
+import { localizeServerMessage } from "@/utils/i18n/server-messages";
 
 // biome-ignore lint/suspicious/noExplicitAny: existing loose external shape
 export type ErrorMessage = { error: string; data?: any };
@@ -673,10 +674,12 @@ export function getActionErrorMessage(
   const message = extractActionErrorMessage(error);
 
   if (prefix) {
-    return message ? `${prefix}. ${message}` : prefix;
+    return message
+      ? `${prefix}. ${localizeServerMessage(message)}`
+      : prefix;
   }
 
-  return message || fallback;
+  return localizeServerMessage(message || fallback);
 }
 
 export function assertActionSucceeded(

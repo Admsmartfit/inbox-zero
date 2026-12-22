@@ -39,33 +39,33 @@ export const ANNOUNCEMENTS: Announcement[] = [
     // email app is off.
     enabled:
       env.NEXT_PUBLIC_EMAIL_SEND_ENABLED && env.NEXT_PUBLIC_MAIL_APP_ENABLED,
-    title: "The email app is live",
+    title: "O app de e-mail chegou",
     description:
-      "A fast email app for web, desktop, and iPhone, with your AI assistant built in.",
+      "Um app de e-mail rápido para web, computador e iPhone, com seu assistente de IA integrado.",
     image: (
       <AnnouncementVideo
         playbackId={EMAIL_CLIENT_LAUNCH_VIDEO_ID}
         thumbnailTime={1.5}
-        title="Meet the Inbox Zero email app"
+        title="Conheça o app de e-mail Inbox Zero"
       />
     ),
     link: "/mail",
-    linkLabel: "Try it",
-    secondaryLink: { href: "/download", label: "Download the app" },
+    linkLabel: "Experimentar",
+    secondaryLink: { href: "/download", label: "Baixar o app" },
     publishedAt: "2026-10-15T00:00:00Z",
     details: [
       {
-        title: "Web, desktop, and mobile",
+        title: "Web, computador e celular",
         icon: <MonitorSmartphone className={DETAIL_ICON_CLASS} />,
       },
-      { title: "Unified inbox", icon: <Inbox className={DETAIL_ICON_CLASS} /> },
-      { title: "Split inbox", icon: <Rows3 className={DETAIL_ICON_CLASS} /> },
+      { title: "Caixa de entrada unificada", icon: <Inbox className={DETAIL_ICON_CLASS} /> },
+      { title: "Caixa de entrada dividida", icon: <Rows3 className={DETAIL_ICON_CLASS} /> },
       {
-        title: "Private team comments",
+        title: "Comentários privados da equipe",
         icon: <MessagesSquare className={DETAIL_ICON_CLASS} />,
       },
       {
-        title: "AI sorting and drafts",
+        title: "Organização e rascunhos por IA",
         icon: <Sparkles className={DETAIL_ICON_CLASS} />,
       },
     ],

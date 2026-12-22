@@ -54,7 +54,7 @@ export function CopyInput({
         }}
       >
         <CopyIcon className="mr-2 size-4" />
-        {copied ? "Copied!" : "Copy"}
+        {copied ? "Copiado!" : "Copiar"}
       </Button>
     </div>
   );

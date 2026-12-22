@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { toastError } from "@/components/Toast";
 import { getActionErrorMessage } from "@/utils/error";
 import { clearUserErrorMessagesAction } from "@/utils/actions/error-messages";
+import { localizeServerMessage } from "@/utils/i18n/server-messages";
 import type { GetErrorMessagesResponse } from "@/app/api/user/error-messages/route";
 
 export function ErrorMessages() {
@@ -38,10 +39,12 @@ export function ErrorMessages() {
         <ul className="list-none space-y-1">
           {errors.map((error) => (
             <li key={error.message}>
-              {error.message}
+              {localizeServerMessage(error.message)}
               {hasMultipleErrors && error.actionUrl ? (
                 <Link className="ml-2 underline" href={error.actionUrl}>
-                  {error.actionLabel || t`Fix this`}
+                  {error.actionLabel
+                    ? localizeServerMessage(error.actionLabel)
+                    : t`Fix this`}
                 </Link>
               ) : null}
             </li>
@@ -53,7 +56,9 @@ export function ErrorMessages() {
           {singleError?.actionUrl ? (
             <Button asChild variant="red" size="sm">
               <Link href={singleError.actionUrl}>
-                {singleError.actionLabel || t`Fix this`}
+                {singleError.actionLabel
+                  ? localizeServerMessage(singleError.actionLabel)
+                  : t`Fix this`}
               </Link>
             </Button>
           ) : null}

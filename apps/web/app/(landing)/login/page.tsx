@@ -23,7 +23,6 @@ import {
   BRAND_NAME,
   SUPPORT_EMAIL,
   getBrandTitle,
-  getPossessiveBrandName,
 } from "@/utils/branding";
 
 const CrispChatLoggedOutVisible = dynamic(() =>
@@ -31,8 +30,8 @@ const CrispChatLoggedOutVisible = dynamic(() =>
 );
 
 export const metadata: Metadata = {
-  title: getBrandTitle("Log in"),
-  description: `Log in to ${BRAND_NAME}.`,
+  title: getBrandTitle("Entrar"),
+  description: `Entre no ${BRAND_NAME}.`,
   alternates: { canonical: "/login" },
 };
 
@@ -62,9 +61,9 @@ export default async function AuthenticationPage(props: {
     <div className="flex min-h-screen flex-col justify-center py-10 text-foreground">
       <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
         <div className="flex flex-col text-center">
-          <h1 className="font-title text-2xl text-foreground">Sign In</h1>
+          <h1 className="font-title text-2xl text-foreground">Entrar</h1>
           <p className="mt-4 text-muted-foreground">
-            Your AI personal assistant for email.
+            Seu assistente pessoal de IA para e-mail.
           </p>
         </div>
         <div className="mt-4">
@@ -81,19 +80,19 @@ export default async function AuthenticationPage(props: {
 
         {!isSelfHosted ? (
           <MutedText className="px-8 pt-10 text-center">
-            By clicking continue, you agree to our{" "}
+            Ao continuar, você concorda com os{" "}
             <Link
               href="/terms"
               className="underline underline-offset-4 hover:text-foreground"
             >
-              Terms of Service
+              Termos de Serviço
             </Link>{" "}
-            and{" "}
+            e a{" "}
             <Link
               href="/privacy"
               className="underline underline-offset-4 hover:text-foreground"
             >
-              Privacy Policy
+              Política de Privacidade
             </Link>
             .
           </MutedText>
@@ -136,15 +135,15 @@ function LoginFooter({
         isSelfHosted ? "px-4 pt-10 text-center" : "px-4 pt-4 text-center"
       }
     >
-      {getPossessiveBrandName()} use and transfer of information received from
-      Google APIs to any other app will adhere to{" "}
+      O uso e a transferência, pelo {BRAND_NAME}, de informações recebidas das
+      APIs do Google para qualquer outro app seguem a{" "}
       <a
         href="https://developers.google.com/terms/api-services-user-data-policy"
         className="underline underline-offset-4 hover:text-foreground"
       >
-        Google API Services User Data
-      </a>{" "}
-      Policy, including the Limited Use requirements.
+        Política de Dados do Usuário dos Serviços de API do Google
+      </a>
+      , incluindo os requisitos de Uso Limitado.
     </MutedText>
   );
 }
@@ -154,7 +153,7 @@ function ErrorAlert({ error }: { error: string }) {
     return (
       <AlertBasic
         variant="destructive"
-        title="Permissions need to be refreshed"
+        title="É preciso renovar as permissões"
         description={getRequiresReconsentDescription({
           includeSupportText: true,
         })}
@@ -166,12 +165,12 @@ function ErrorAlert({ error }: { error: string }) {
     return (
       <AlertBasic
         variant="destructive"
-        title="Account already attached to another user"
+        title="Conta já vinculada a outro usuário"
         description={
           <>
-            <span>You can merge accounts instead.</span>
+            <span>Em vez disso, você pode mesclar as contas.</span>
             <Button asChild className="mt-2">
-              <Link href="/accounts">Merge accounts</Link>
+              <Link href="/accounts">Mesclar contas</Link>
             </Button>
           </>
         }
@@ -183,7 +182,7 @@ function ErrorAlert({ error }: { error: string }) {
     return (
       <AlertBasic
         variant="destructive"
-        title="Email Already Linked"
+        title="E-mail já vinculado"
         description={getEmailAlreadyLinkedDescription({
           includeSupportText: true,
         })}
@@ -195,8 +194,8 @@ function ErrorAlert({ error }: { error: string }) {
     <>
       <AlertBasic
         variant="destructive"
-        title="Error logging in"
-        description={`There was an error logging in. Please try logging in again. If this error persists please contact support at ${SUPPORT_EMAIL}`}
+        title="Erro ao entrar"
+        description={`Ocorreu um erro ao entrar. Tente novamente. Se o erro persistir, fale com o suporte em ${SUPPORT_EMAIL}`}
       />
       <Suspense>
         <CrispChatLoggedOutVisible />

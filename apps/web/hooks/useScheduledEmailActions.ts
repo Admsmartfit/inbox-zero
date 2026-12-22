@@ -79,7 +79,7 @@ export function useScheduledEmailActions(emailAccountId: string) {
           description:
             error instanceof Error
               ? error.message
-              : "Could not update delivery.",
+              : "Não foi possível atualizar a entrega.",
         });
       } finally {
         inFlight.delete(requestKey);

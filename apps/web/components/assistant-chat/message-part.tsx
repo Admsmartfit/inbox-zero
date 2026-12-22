@@ -856,7 +856,7 @@ export function MessagePart({
 
     if (state === "input-available") {
       return (
-        <BasicToolInfo key={toolCallId} text="Checking matching emails..." />
+        <BasicToolInfo key={toolCallId} text="Verificando os e-mails correspondentes..." />
       );
     }
 
@@ -883,7 +883,7 @@ export function MessagePart({
           key={toolCallId}
           text={
             getOutputField<string>(part.output, "message") ||
-            "No emails matched, so nothing changed."
+            "Nenhum e-mail correspondeu, então nada foi alterado."
           }
         />
       );

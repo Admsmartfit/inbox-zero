@@ -13,6 +13,7 @@ import {
 import { useIsOnline } from "@/hooks/useIsOnline";
 import { logOut } from "@/utils/user";
 import { env } from "@/env";
+import { localizeServerMessage } from "@/utils/i18n/server-messages";
 
 // TODO would be better to have a consistent definition here. didn't want to break things.
 export function ErrorDisplay(props: {
@@ -30,9 +31,9 @@ export function ErrorDisplay(props: {
           <EmptyMedia variant="icon">
             <WifiOffIcon />
           </EmptyMedia>
-          <EmptyTitle>You're offline</EmptyTitle>
+          <EmptyTitle>Você está sem conexão</EmptyTitle>
           <EmptyDescription>
-            Check your internet connection and try again.
+            Verifique sua conexão com a internet e tente novamente.
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -46,8 +47,10 @@ export function ErrorDisplay(props: {
           <EmptyMedia variant="icon" className="bg-destructive/10">
             <AlertCircle className="text-destructive" />
           </EmptyMedia>
-          <EmptyTitle>There was an error</EmptyTitle>
-          <EmptyDescription>{errorMessage}</EmptyDescription>
+          <EmptyTitle>Ocorreu um erro</EmptyTitle>
+          <EmptyDescription>
+            {localizeServerMessage(errorMessage)}
+          </EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -60,13 +63,13 @@ export function ErrorDisplay(props: {
           <EmptyMedia variant="icon" className="bg-destructive/10">
             <AlertCircle className="text-destructive" />
           </EmptyMedia>
-          <EmptyTitle>There was an error</EmptyTitle>
+          <EmptyTitle>Ocorreu um erro</EmptyTitle>
           <EmptyDescription>
-            Please refresh or contact support at{" "}
+            Atualize a página ou fale com o suporte em{" "}
             <a href={`mailto:${env.NEXT_PUBLIC_SUPPORT_EMAIL}`}>
               {env.NEXT_PUBLIC_SUPPORT_EMAIL}
             </a>{" "}
-            if the error persists.
+            se o erro persistir.
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -78,9 +81,9 @@ export function ErrorDisplay(props: {
 
 export const NotLoggedIn = () => (
   <div className="flex flex-col items-center justify-center sm:p-20 md:p-32">
-    <div className="text-lg text-gray-700">You are not signed in 😞</div>
+    <div className="text-lg text-gray-700">Você não está conectado 😞</div>
     <Button variant="outline" className="mt-2" onClick={() => logOut("/login")}>
-      Sign in
+      Entrar
     </Button>
     <div className="mt-8">
       <Image
@@ -111,7 +114,7 @@ const safeErrorToString = (
     try {
       return JSON.stringify(error);
     } catch {
-      return "Invalid data format";
+      return "Formato de dados inválido";
     }
   }
   return String(error);

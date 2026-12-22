@@ -14,7 +14,7 @@ export function WelcomeUpgradeNav() {
           variant="ghostMuted"
           size="sm"
         >
-          Log out
+          Sair
         </Button>
       </div>
     </nav>

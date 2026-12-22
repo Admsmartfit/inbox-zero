@@ -5,6 +5,7 @@ import { MinusCircleIcon, PlusCircleIcon } from "lucide-react";
 import TextareaAutosize from "react-textarea-autosize";
 import { cn } from "@/utils";
 import { TooltipExplanation } from "@/components/TooltipExplanation";
+import { localizeServerMessage } from "@/utils/i18n/server-messages";
 
 export interface InputProps {
   as?: React.ElementType;
@@ -37,7 +38,13 @@ export const Input = (props: InputProps) => {
     ? TextareaAutosize
     : props.as || "input";
 
-  const errorMessage = getErrorMessage(props.error?.type, props.error?.message);
+  const rawErrorMessage = getErrorMessage(
+    props.error?.type,
+    props.error?.message,
+  );
+  const errorMessage = rawErrorMessage
+    ? localizeServerMessage(rawErrorMessage)
+    : undefined;
 
   const inputProps = {
     type: props.type,

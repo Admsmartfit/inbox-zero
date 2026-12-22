@@ -45,14 +45,14 @@ export function AcceptInvitation({ invitationId }: { invitationId: string }) {
           }
         >
           <CardHeader>
-            <CardTitle>Welcome!</CardTitle>
+            <CardTitle>Boas-vindas!</CardTitle>
             <CardDescription>
-              You're now part of the organization.
+              Agora você faz parte da organização.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild className="w-full">
-              <Link href={WELCOME_PATH}>Continue</Link>
+              <Link href={WELCOME_PATH}>Continuar</Link>
             </Button>
           </CardContent>
         </LoadingContent>

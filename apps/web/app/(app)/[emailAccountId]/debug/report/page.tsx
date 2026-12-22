@@ -44,7 +44,7 @@ export default function EmailReportPage() {
       onError: (result) => {
         toastError({
           title: "Failed to generate report",
-          description: result.error.serverError || "Unknown error",
+          description: result.error.serverError || "Erro desconhecido",
         });
       },
     },

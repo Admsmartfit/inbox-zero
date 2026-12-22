@@ -7,7 +7,7 @@ export const survey = {
     {
       key: "features",
       type: "multiple_choice",
-      question: "Which features are you most interested in?",
+      question: "Quais recursos mais interessam a você?",
       choices: [
         "AI Personal Assistant",
         "Bulk Unsubscriber",
@@ -19,14 +19,14 @@ export const survey = {
     {
       key: "role",
       type: "single_choice",
-      question: "Which role best describes you?",
+      question: "Qual função melhor descreve você?",
       choices: USER_ROLES.map((role) => role.value),
       skippable: true,
     },
     {
       key: "goal",
       type: "single_choice",
-      question: `What are you looking to achieve with ${BRAND_NAME}?`,
+      question: `O que você quer alcançar com o ${BRAND_NAME}?`,
       choices: [
         "Clean up my existing emails",
         "Manage my inbox better going forward",
@@ -49,7 +49,7 @@ export const survey = {
     {
       key: "source",
       type: "single_choice",
-      question: `How did you hear about ${BRAND_NAME}?`,
+      question: `Como você conheceu o ${BRAND_NAME}?`,
       choices: [
         "Search",
         "Friend",
@@ -71,7 +71,7 @@ export const survey = {
       key: "improvements",
       type: "open",
       question:
-        "Last question! If you had a magic wand, what would you want to improve about your email experience?",
+        "Última pergunta! Se você tivesse uma varinha mágica, o que melhoraria na sua experiência com e-mail?",
     },
   ],
 };

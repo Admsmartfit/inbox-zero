@@ -61,7 +61,7 @@ export function MultiSelectFilter<TData, TValue>({
                     variant="secondary"
                     className="rounded-sm px-1 font-normal"
                   >
-                    {selectedValues.size} selected
+                    {selectedValues.size} selecionados
                   </Badge>
                 ) : (
                   options
@@ -85,7 +85,7 @@ export function MultiSelectFilter<TData, TValue>({
         <Command>
           <CommandInput placeholder={title} />
           <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>Nenhum resultado encontrado.</CommandEmpty>
             <CommandGroup>
               <CommandItem
                 onSelect={() =>
@@ -95,7 +95,7 @@ export function MultiSelectFilter<TData, TValue>({
                 }
                 className="justify-center text-center"
               >
-                Select all
+                Selecionar tudo
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
@@ -106,7 +106,7 @@ export function MultiSelectFilter<TData, TValue>({
                     onSelect={() => setSelectedValues(new Set())}
                     className="justify-center text-center"
                   >
-                    Clear filters
+                    Limpar filtros
                   </CommandItem>
                 </CommandGroup>
                 <CommandSeparator />

@@ -20,15 +20,15 @@ export default function NotFound() {
   return (
     <ClientBasicLayout>
       <ErrorPage
-        title="Page Not Found"
-        description="The page you are looking for could not be found."
+        title="Página não encontrada"
+        description="A página que você procura não foi encontrada."
         button={
           <div className="flex flex-wrap justify-center gap-2">
             <Button asChild>
-              <Link href="/">Return Home</Link>
+              <Link href="/">Voltar ao início</Link>
             </Button>
             <Button variant="outline" asChild>
-              <Link href="https://docs.getinboxzero.com">Documentation</Link>
+              <Link href="https://docs.getinboxzero.com">Documentação</Link>
             </Button>
           </div>
         }

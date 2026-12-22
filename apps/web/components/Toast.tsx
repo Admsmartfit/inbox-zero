@@ -2,6 +2,7 @@ import { CircleAlert, Loader2, X } from "lucide-react";
 import { Toaster as SonnerToaster, toast } from "sonner";
 import { Kbd } from "@/components/Kbd";
 import { cn } from "@/utils";
+import { localizeServerMessage } from "@/utils/i18n/server-messages";
 
 // The app's primary token is near-black in light mode and near-white in dark,
 // so links and rails use the mail palette's blue explicitly.
@@ -25,8 +26,9 @@ export function toastSuccess(options: {
 }
 
 export function toastError(options: { title?: string; description: string }) {
-  return toast.error(options.title || options.description, {
-    description: options.title ? options.description : undefined,
+  const description = localizeServerMessage(options.description);
+  return toast.error(options.title || description, {
+    description: options.title ? description : undefined,
     duration: 10_000,
   });
 }
@@ -73,7 +75,7 @@ export function toastUndo(options: {
     action: {
       label: (
         <>
-          Undo
+          Desfazer
           {options.shortcut && (
             <Kbd className={cn("ml-1.5", ACCENT_TEXT)}>{options.shortcut}</Kbd>
           )}

@@ -72,34 +72,34 @@ export function AppErrorBoundary({
           <EmptyTitle>{title}</EmptyTitle>
           <EmptyDescription>
             {description ||
-              "We couldn’t load this view. Try again. If the problem continues, contact support with the reference below."}
+              "Não foi possível carregar esta tela. Tente novamente. Se o problema continuar, informe ao suporte a referência abaixo."}
           </EmptyDescription>
         </EmptyHeader>
         <div className="mt-6 flex flex-col flex-wrap justify-center gap-2 sm:flex-row">
           <Button onClick={reset} variant="outline">
             <RotateCcw className="mr-2 size-4" />
-            Try again
+            Tentar novamente
           </Button>
           {onBack && (
             <Button type="button" onClick={onBack} variant="outline">
-              Back to inbox
+              Voltar à caixa de entrada
             </Button>
           )}
           <Button asChild>
             <Link href="/">
               <Home className="mr-2 size-4" />
-              Go home
+              Ir para o início
             </Link>
           </Button>
         </div>
         {supportReference && (
           <p className="break-all text-xs text-muted-foreground">
-            Support reference:{" "}
+            Referência para o suporte:{" "}
             <span className="select-all font-mono">{supportReference}</span>
           </p>
         )}
         <p className="mt-6 text-sm text-muted-foreground">
-          If this error persists, please contact support at{" "}
+          Se o erro persistir, fale com o suporte em{" "}
           <a
             href={`mailto:${env.NEXT_PUBLIC_SUPPORT_EMAIL}?${new URLSearchParams({ subject: "App error report", body: `Support reference: ${supportReference || error.digest || "Unavailable"}` })}`}
             className="break-all underline"

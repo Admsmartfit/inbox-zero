@@ -189,7 +189,7 @@ export const OnboardingForm = (props: { questionIndex: number }) => {
                   }
                 }}
               >
-                {answer}
+                {ANSWER_LABELS[answer] ?? answer}
               </Button>
             ))}
 
@@ -212,14 +212,14 @@ export const OnboardingForm = (props: { questionIndex: number }) => {
               name={name}
               registerProps={register(name)}
               error={errors[name]}
-              placeholder="Optional"
+              placeholder="Opcional"
             />
             <Button
               className="mt-4 w-full"
               type="submit"
               loading={isSubmitting}
             >
-              Get Started
+              Começar
             </Button>
           </div>
         )}
@@ -228,7 +228,7 @@ export const OnboardingForm = (props: { questionIndex: number }) => {
           showOtherInput ||
           question.skippable) && (
           <Button className="mt-4 w-full" type="submit" loading={isSubmitting}>
-            {question.skippable ? "Skip" : "Next"}
+            {question.skippable ? "Pular" : "Avançar"}
           </Button>
         )}
       </div>
@@ -249,3 +249,32 @@ function getResponses(seachParams: URLSearchParams): Record<string, string> {
 
   return responses;
 }
+
+// The English answers are what gets stored, so only the labels are translated.
+const ANSWER_LABELS: Record<string, string> = {
+  "AI Personal Assistant": "Assistente pessoal de IA",
+  "Bulk Unsubscriber": "Cancelamento de inscrições em massa",
+  "Cold Email Blocker": "Bloqueador de e-mails de prospecção",
+  "Reply/Follow-up Tracker": "Controle de respostas e acompanhamentos",
+  "Email Analytics": "Análise de e-mails",
+  Founder: "Fundador(a)",
+  Executive: "Executivo(a)",
+  "Small Business Owner": "Dono(a) de pequena empresa",
+  "Software Engineer": "Engenheiro(a) de software",
+  Assistant: "Assistente",
+  Realtor: "Corretor(a) de imóveis",
+  "Content Creator": "Criador(a) de conteúdo",
+  Consultant: "Consultor(a)",
+  "Customer Support": "Atendimento ao cliente",
+  Sales: "Vendas",
+  Investor: "Investidor(a)",
+  Student: "Estudante",
+  Individual: "Pessoa física",
+  "Clean up my existing emails": "Limpar meus e-mails atuais",
+  "Manage my inbox better going forward":
+    "Gerenciar melhor minha caixa de entrada daqui para frente",
+  Both: "Ambos",
+  Search: "Busca",
+  Friend: "Amigo(a)",
+  Other: "Outro",
+};

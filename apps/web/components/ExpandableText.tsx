@@ -54,12 +54,12 @@ export function ExpandableText({
         {isExpanded ? (
           <>
             <ChevronUpIcon className="mr-1 h-3 w-3" />
-            Less
+            Menos
           </>
         ) : (
           <>
             <ChevronDownIcon className="mr-1 h-3 w-3" />
-            More
+            Mais
           </>
         )}
       </motion.button>

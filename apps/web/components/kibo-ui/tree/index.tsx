@@ -409,7 +409,7 @@ export const TreeExpander = ({
       }}
       role="button"
       tabIndex={0}
-      aria-label={isExpanded ? "Collapse" : "Expand"}
+      aria-label={isExpanded ? "Recolher" : "Expandir"}
       transition={{ duration: 0.2, ease: "easeInOut" }}
       {...props}
     >

@@ -14,7 +14,7 @@ export function getAttachmentFileType({
     FILE_TYPES[normalizeMimeType(mimeType)] ??
     (extension === "PDF" ? FILE_TYPES["application/pdf"] : undefined);
   return {
-    label: known?.label ?? (extension?.slice(0, 5) || "FILE"),
+    label: known?.label ?? (extension?.slice(0, 5) || "ARQUIVO"),
     className: known?.className || "bg-background text-muted-foreground border",
   };
 }

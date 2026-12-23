@@ -12,7 +12,7 @@ export type ModelLimit = { perMinute: number; perDay: number };
 
 /**
  * Lê AI_MODEL_LIMITS no formato
- * "google:gemini-3.5-flash-lite=14/480,groq:llama-3.3-70b-versatile=25/900".
+ * "google:gemini-3.5-flash-lite=14/480,groq:openai/gpt-oss-120b=25/900".
  * Cada item é provedor:modelo=chamadas por minuto/chamadas por dia.
  * Use 0 para não limitar um dos dois.
  */

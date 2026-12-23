@@ -180,7 +180,7 @@ ask_questions() {
   if confirm "Adicionar o Groq como reserva?"; then
     ask_secret GROQ_KEY "GROQ_API_KEY"
     while true; do
-      ask GROQ_MODEL "Modelo do Groq" "llama-3.3-70b-versatile"
+      ask GROQ_MODEL "Modelo do Groq (veja os gratuitos em console.groq.com/docs/models)" "openai/gpt-oss-120b"
       test_groq "$GROQ_KEY" "$GROQ_MODEL" && break
       confirm "Usar mesmo assim?" && break
       ask_secret GROQ_KEY "GROQ_API_KEY"
@@ -456,10 +456,14 @@ test_gemini() {
 }
 
 test_groq() {
-  local code
+  local code body
   echo "Testando a chave e o modelo no Groq..."
-  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
-    -H "Authorization: Bearer $1" "https://api.groq.com/openai/v1/models/$2") || code=000
+  body=$(mktemp)
+  code=$(curl -s -o "$body" -w '%{http_code}' --max-time 30 \
+    -H "Authorization: Bearer $1" "https://api.groq.com/openai/v1/models") || code=000
+  # O nome do modelo pode ter barra, então ele é procurado na lista completa.
+  [[ "$code" == 200 ]] && ! grep -qF "\"id\":\"$2\"" "$body" && ! grep -qF "\"id\": \"$2\"" "$body" && code=404
+  rm -f "$body"
   report_ai_test "$code"
 }
 
